@@ -42,7 +42,13 @@ What the requester asked for, summarised:
   changes this file too.
 - **Server is the authority.** The client only sends intent (a key was pressed, a mouse button
   was clicked). The server checks mana, cooldowns, rank, Meister Mode, contract and range, and
-  is the only side that changes player data. The client shows what the server syncs.
+  is the only side that changes player data. The client shows what the server syncs. This
+  is part of the foundation even though multiplayer comes late: single player also runs the
+  game logic on a built-in server, so the same checks are needed there.
+- **Multiplayer comes after the art, or alongside it (Phase L).** Phases C-J are built and
+  tested in single player. Two cheap rules still apply from the start so Phase L doesn't turn
+  into a rewrite: client-only code (rendering, screens, keybinds, HUD) stays in `client/` and
+  is never loaded by common code, and player data is always per player, never static.
 - **`/dtk` covers everything.** Every piece of player data a feature adds can be read with
   `/dtk show` and set with a `/dtk` subcommand (operator level 2). The in-game test drives
   everything through it.
@@ -182,7 +188,9 @@ carry intent only:
 | `CastSkillPacket` | C->S | slot 1-5 | Meister Mode on, skill unlocked, mana >= cost, cooldown ready, alive |
 | `SyncKidDataPacket` | S->C | full data | (exists) |
 | `SkillCooldownsPacket` | S->C | ticks left per skill | - |
-| `PlayAnimationPacket` | S->C | entity id, animation id | sent to the player and everyone tracking them |
+
+Player animations play on the acting player's own client. Showing them to other players
+(`PlayAnimationPacket`) is Phase L.
 
 A refused cast spends nothing, changes nothing and re-syncs the client. At most one cast packet
 per player per tick is handled; extras are dropped. Cooldowns are stored in `KidData` as ticks
@@ -411,7 +419,8 @@ Health is proposed.
 - Each boss also drops one Boss Kishin Soul (its entity type is in `boss_soul_mobs`).
 - A relic only works in order: using `spatial_eye_relic` with 0 lines refuses and keeps it.
   Using a relic for a line already owned refuses (proposed).
-- Every player who dealt damage to the boss gets the relic (proposed, for multiplayer).
+- Every player who dealt damage to the boss gets the relic (proposed). In single player that
+  is just the player; the multi-player case is tested in Phase L.
 - **Sanzu hair:** a player render layer adds 0-3 white stripes to the hair, matching
   `sanzuLines`.
 - Structures (proposed): `cathedral` in plains and forests, `prison` in snowy biomes,
@@ -486,8 +495,8 @@ Swap every placeholder for the real asset under the names in section 6; no code 
 except where an asset needs a new bone or animation that was missing from the list.
 - GeckoLib models and animations from Blockbench for pistols, companions, Beelzebub, Death
   Cannons, armor, bosses.
-- PlayerAnimator animations for the player poses, broadcast to nearby players
-  (`PlayAnimationPacket`) so others see them in multiplayer.
+- PlayerAnimator animations for the player poses (on the player's own client; other
+  players see them after Phase L).
 - Sounds and voice lines as **mono** `.ogg` (mono so they fade with distance). The project
   owner supplies the `.ogg` files under the sound event names in section 6.
 - Every voice line has a subtitle in English, Japanese, Spanish and Chinese, shown in the
@@ -495,12 +504,39 @@ except where an asset needs a new bone or animation that was missing from the li
   is also printed in chat.
 
 Acceptance: no missing-texture checkerboard, no missing-model warning and no missing-sound
-warning in the log; another player in multiplayer sees the somersault animation.
+warning in the log.
 
-### Phase L - Balance and polish [planned]
+### Phase L - Server and multiplayer [planned]
 
-Tune the config defaults from play-testing, a multiplayer pass on a dedicated server,
-performance pass (HUD and sky render cost), and the first public release.
+Starts after Phase J, in parallel with the art pass (K) or after it. Makes everything built in
+single player work on a dedicated server with several players.
+- **Dedicated server:** the mod loads on `./gradlew :1.20.1-forge:runServer` with no
+  client-only class loaded; a client joins and plays.
+- **Seeing each other:** `PlayAnimationPacket` (S->C: entity id, animation id) sent to every
+  player tracking the acting player, so gun-kata, somersault, cannon stance and crisis poses
+  show for others. Death Cannon arms, Beelzebub, companions, particles and positional sounds
+  are visible and audible to nearby players.
+- **Per-player state:** mana, rank, symmetry, cooldowns, missions, clues, companions and
+  Meister Mode never leak between players; each player's companions follow only them.
+- **Shared fights:** boss bars show for every player in the arena; relics go to every player
+  who damaged the boss; soul drops go to the player who made the kill.
+- **Config:** the server config applies to everyone; client config stays per player.
+- **Load:** HUD and sky cost per client, and server tick cost with several players in Meister
+  Mode and several companions.
+
+Acceptance:
+- A dedicated server starts and stops cleanly with the mod; the log has no `deaththekid`
+  errors and no client class loading errors.
+- Two clients on one server: player A's `/dtk` changes do not change player B's `/dtk show`.
+- Player B sees player A's Death Somersault animation and Beelzebub board, and hears A's shots
+  positionally.
+- Both players damage Crona; both receive `black_blood_drop`.
+- The single-player in-game test still passes unchanged.
+
+### Phase M - Balance and release [planned]
+
+Tune the config defaults from play-testing (the owner judges difficulty and feel in game),
+performance pass, and the first public release. Needs K and L done.
 
 ### Later - Ports (not scheduled)
 NeoForge 1.21.1 first, then possibly Fabric, as extra Stonecutter targets. Only the

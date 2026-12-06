@@ -26,7 +26,7 @@ gains the step's tests, `/dtk` can read and set its new data, and this checklist
 - [ ] **C4 - Config:** server config with every balance value (defaults from `KidBalance`),
   client config for visuals and HUD.
 
-## Gameplay (placeholder assets)
+## Gameplay (placeholder assets, tested in single player)
 - [ ] **D - Liz and Patty:** Shinigami Pact, pistol and companion forms, left/right/dual shots,
   headshots, pistol wear and blocking, Symmetrical Calibration Table.
 - [ ] **E - Style rank and symmetry:** combo and ranks D-S, symmetry meter (shots, side hits,
@@ -39,10 +39,13 @@ gains the step's tests, `/dtk` can read and set its new data, and this checklist
 - [ ] **I - Mirror and missions:** clues, Shinigami Chop, the four multiple-of-8 missions.
 - [ ] **J - Atmosphere:** Soul Eater sky, Cinematic Mode, armor items.
 
-## Art and release
-- [ ] **K - Art and audio pass:** GeckoLib models and animations, PlayerAnimator animations
-  (synced to other players), sounds and voice lines with subtitles, final textures.
-- [ ] **L - Balance and polish:** tune config defaults, dedicated-server multiplayer pass,
+## Art, multiplayer and release
+K and L can run in parallel once J is done; M needs both.
+- [ ] **K - Art and audio pass:** GeckoLib models and animations, PlayerAnimator animations,
+  sounds and voice lines with subtitles, final textures.
+- [ ] **L - Server and multiplayer:** dedicated server, other players see animations, models,
+  particles and sounds, per-player state, shared boss fights.
+- [ ] **M - Balance and release:** tune config defaults from the owner's play-testing,
   performance, first release.
 
 ## Later (not scheduled)
@@ -51,4 +54,4 @@ gains the step's tests, `/dtk` can read and set its new data, and this checklist
 ## Waiting on the project owner
 The design questions were answered on 2026-12-06 ([`spec.md` section 9](spec.md#9-decisions-on-the-open-questions-answered-2026-12-06)).
 Nothing blocks Phase C. Still needed later: the `.ogg` voice and sound files (Phase K), the
-owner's in-game verdict on the balance numbers (Phase L).
+owner's in-game verdict on the balance numbers (Phase M).
