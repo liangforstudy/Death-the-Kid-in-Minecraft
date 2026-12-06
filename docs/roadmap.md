@@ -14,8 +14,9 @@ gains the step's tests, `/dtk` can read and set its new data, and this checklist
   soul drops and tiers, absorbing, `/dtk`. In-game test 13/13 passed on 2026-12-06.
 
 ## Foundation (Phase C)
-- [ ] **C1 - Keybinds and Meister Mode:** R, V, J, K registered and rebindable; V toggles Meister
-  Mode on the server, third-person camera, keys 1-5 reserved for skills.
+- [ ] **C1 - Keybinds, Meister Mode, languages:** R, V, J, K registered and rebindable; V toggles
+  Meister Mode on the server, third-person camera, keys 1-5 reserved for skills; `ja_jp` and
+  `zh_cn` language files added for every existing string.
 - [ ] **C2 - Platform wrappers:** networking, registration, player data access and event glue
   behind `platform/` interfaces, Forge implementation in `platform/forge/`; game logic without
   loader imports. Done before C3 so every new packet is written once against the wrapper.
@@ -48,6 +49,7 @@ gains the step's tests, `/dtk` can read and set its new data, and this checklist
 - [ ] NeoForge 1.21.1 target, then possibly Fabric (Stonecutter). Ask the project owner first.
 
 ## Waiting on the project owner
-Open questions in [`spec.md` section 9](spec.md#9-open-questions-for-the-project-owner). The
-ones that block the next steps: 3 (casting keys) for C1; 4, 5, 6 and 7 for D; 1 and 2 before
-any voice work in K.
+The design questions were answered on 2026-12-06 ([`spec.md` section 9](spec.md#9-decisions-on-the-open-questions-answered-2026-12-06)).
+Nothing blocks Phase C. Still needed later: the `.ogg` voice and sound files (Phase K), the
+owner's in-game verdict on the balance numbers (Phase L), and whether Traditional Chinese is
+wanted.

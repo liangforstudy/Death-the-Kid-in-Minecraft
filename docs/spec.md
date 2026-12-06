@@ -6,7 +6,8 @@ spec disagree, fix one of them on purpose and update the other (and the test) in
 
 Status markers used below: **[done]** built, merged and passing the in-game test;
 **[planned]** designed here, not built yet; **(proposed)** a number or rule that the original
-request did not fix, chosen for this spec and open to change (see Open questions).
+request did not fix. The project owner has accepted these as the starting design (section 9);
+balance numbers may still change after the owner plays them in game.
 
 ## 1. Goal
 
@@ -22,8 +23,9 @@ What the requester asked for, summarised:
 - Four rebindable keys, a mana system that grows from souls, a style-rank combo, a symmetry
   meter that can tip Kid into a crisis, five skills, Shibusen missions in multiples of 8, a
   stats book, and a permanent HUD.
-- 3D models made in Blockbench (GeckoLib) and voice/sound files are supplied later by the
-  project owner; code must work with placeholders until then.
+- 3D models made in Blockbench (GeckoLib) and the voice/sound `.ogg` files are supplied later
+  by the project owner; code must work with placeholders until then.
+- Text and voice subtitles in English, Japanese, Spanish and Chinese.
 - Versions: Minecraft Java **1.20.1** on **Forge 47.x**, Java 17 or newer. Newer versions are
   acceptable, older ones are not. A later port to **NeoForge 1.21+** and possibly **Fabric** is
   wanted, which is why the build uses Stonecutter and why loader code is kept behind wrappers
@@ -50,8 +52,9 @@ What the requester asked for, summarised:
 - **Assets by name first.** Code refers to the asset names in section 6 from day one and ships
   placeholders (`docs/textures.md` for item textures). Real art replaces files without code
   changes.
-- **Text.** Every player-facing string is a translation key in `lang/en_us.json` and
-  `lang/es_es.json`. Every item with a use has a tooltip.
+- **Text.** Every player-facing string is a translation key with an entry in all four
+  language files: `lang/en_us.json`, `lang/ja_jp.json`, `lang/es_es.json`, `lang/zh_cn.json`
+  (English is the fallback for any other game language). Every item with a use has a tooltip.
 - **Original material only.** No ripped audio, art, screenshots or long quotes from the
   anime or manga (section 8).
 
@@ -145,6 +148,9 @@ Acceptance:
   person; pressing V again sets `Meister off` and restores the previous camera.
 - With `contracted no`, V leaves `Meister off`.
 - In Meister Mode, pressing 3 does not change the selected hotbar slot.
+- `ja_jp.json` and `zh_cn.json` exist and every key in `en_us.json` is present in all four
+  language files; with the game language set to Japanese the creative tab name and soul
+  tooltips are in Japanese.
 
 **C2 Platform wrappers.** All loader-specific code moves behind a small set of interfaces in
 `com.liangforstudy.deaththekid.platform`, with the Forge implementation in
@@ -227,20 +233,26 @@ Acceptance:
 
 ### Phase D - Liz and Patty [planned]
 
-**Shinigami Pact.** Every player receives one Shinigami Pact on their first login (proposed;
-the request says "on the first day"). Using it sets `contracted = yes`, consumes the pact and
-gives Liz and Patty in pistol form. Using a pact when already contracted does nothing and says
-so. A pact can be crafted again if lost (recipe: open question).
+**Shinigami Pact.** Every player receives one Shinigami Pact on their first login (the
+request says "on the first day"). Using it sets `contracted = yes`, consumes the pact and gives
+Liz and Patty in pistol form. Using a pact when already contracted does nothing and says so.
+If lost before use, it can be crafted again: 8 paper around 1 Minor Kishin Soul (shaped,
+symmetrical).
 
 **Two forms, switched with R** (`TransformPacket`, cooldown `TRANSFORM_COOLDOWN`, 20 ticks):
 - **Pistol form:** two items, `liz_pistol` (right hand) and `patty_pistol` (left hand), held
   together; they cannot be dropped, stored or moved out of the hands while contracted
   (proposed). Held with the inverted grip pose (PlayerAnimator `inverted_grip_idle`).
-- **Companion form:** two entities, `liz` and `patty`, that follow the player, idle near them
-  and do not fight (proposed). Their health is the pistol health. If one reaches 0 % it turns
-  back into a pistol at 0 %.
-- Transforming to pistols needs both companions within `TRANSFORM_RANGE` (16 blocks), or they
-  teleport to the player. Pistol health lives in `KidData`, so it survives switching.
+- **Companion form:** two human-form NPC entities, `liz` and `patty`, that follow the player
+  like tamed pets: they walk to stay within 4 blocks, teleport next to the player when more
+  than `COMPANION_TELEPORT_DISTANCE` (16 blocks) away or in another dimension, idle and look
+  around when the player stands still, and do not attack. Their health is the pistol health; if
+  one reaches 0 % she turns back into a pistol at 0 %.
+- **Switching:** on command (R) or automatically. Automatic switches: turning Meister Mode on
+  switches to pistol form; turning it off switches back to companion form; being hurt by a mob
+  in companion form switches to pistol form (Meister Mode stays as it is). Companions further
+  than 16 blocks away teleport to the player first. Pistol health lives in `KidData`, so it
+  survives switching.
 
 **Shooting** (pistol form, hitscan raycast on the server; the client sends
 `FirePacket(LEFT | RIGHT | BOTH)`):
@@ -261,7 +273,7 @@ so. A pact can be crafted again if lost (recipe: open question).
 
 **Wear.** Each shot does not wear the pistols (proposed). **Blocking/parrying** wears them
 evenly: `wearPistolsSymmetrically(blockedDamage * PISTOL_WEAR_PER_DAMAGE)` (2 % per point of
-damage blocked, split half and half). How the player blocks is an open question; proposed:
+damage blocked, split half and half). How the player blocks (decided in section 9):
 hold sneak while both pistols are drawn and Meister Mode is on, blocking hits from the front
 120 degrees and reducing their damage by 75 %. Below `PISTOL_WARNING_THRESHOLD` (30 %) the
 pistol's HUD bar flashes red and that sister says a warning voice line once per drop below 30.
@@ -277,6 +289,9 @@ Acceptance:
 - A new player has 1 Shinigami Pact; using it sets `Contracted yes` and gives both pistols.
 - R in pistol form spawns `liz` and `patty` entities and removes the pistols; R again reverses
   it; pistol health is unchanged across 10 switches.
+- In companion form, walking 30 blocks away: both companions follow or teleport and end within
+  4 blocks. V (Meister Mode on) switches to pistol form; V again back to companions. A zombie
+  hitting the player in companion form switches to pistol form.
 - A zombie at 10 blocks hit by Patty loses 3.0 health; by Liz 4.0; by a dual shot 8.0; a
   headshot from Liz 6.0.
 - Patty cannot fire faster than 5 shots per second; Liz 2.5.
@@ -457,7 +472,7 @@ Acceptance:
 - **Armor** (GeckoLib armor items, stats proposed as iron-equivalent, no set bonus):
   `formal_meister_suit_chestplate`, `formal_meister_suit_leggings`,
   `formal_meister_suit_boots`, and `cloak_of_nidhogg` (chest slot, so it replaces the suit
-  jacket; see open questions).
+  jacket; decided in section 9).
 
 Acceptance:
 - At noon the sun shows the Laughing Sun texture; at night on a full moon the Bleeding Moon.
@@ -473,8 +488,10 @@ except where an asset needs a new bone or animation that was missing from the li
   Cannons, armor, bosses.
 - PlayerAnimator animations for the player poses, broadcast to nearby players
   (`PlayAnimationPacket`) so others see them in multiplayer.
-- Sounds and voice lines as **mono** `.ogg` (mono so they fade with distance).
-- Every voice line has a translated subtitle; with "voice subtitles in chat" on, the subtitle
+- Sounds and voice lines as **mono** `.ogg` (mono so they fade with distance). The project
+  owner supplies the `.ogg` files under the sound event names in section 6.
+- Every voice line has a subtitle in English, Japanese, Spanish and Chinese, shown in the
+  player's game language (English otherwise); with "voice subtitles in chat" on, the subtitle
   is also printed in chat.
 
 Acceptance: no missing-texture checkerboard, no missing-model warning and no missing-sound
@@ -595,38 +612,32 @@ vanilla subtitle.
 - Character, place and concept names (Death the Kid, Liz, Patty, Shinigami-sama, Crona, Free,
   Asura, Beelzebub, Lines of Sanzu, Kishin souls, Shibusen, 42-42-564) are fine.
 - Art, models and sounds must be original or properly licensed: no screenshots, manga pages,
-  traced or ripped art, and no audio ripped from the anime. This includes voice lines (see
-  open question 1).
+  traced or ripped art, and no audio ripped from the anime. Voice lines come from the project
+  owner as `.ogg` files.
 - Subtitle and dialogue text is written for the mod: no long quotes from the anime or manga.
 
-## 9. Open questions for the project owner
-1. **Voice lines:** the request asks for the original Japanese voice lines. Audio ripped from
-   the anime can't go in the repo. Will the lines be recorded by a voice actor, made with a
-   licensed TTS, or left out?
-2. **Subtitle language:** the request says Spanish subtitles. With translation keys, players see
-   their game language (English players see English). Should voice subtitles always be in
-   Spanish instead?
-3. **Casting skills:** are keys 1-5 in Meister Mode fine for casting (hotbar switching off while
-   in Meister Mode), or should skills be selected and cast with another key?
-4. **Dual shot damage:** "double damage" is read here as 2 x Liz's damage in one shot (8.0). Or
-   should it be both pistols' damage added together (7.0), or each pistol's doubled (14.0)?
-5. **Blocking/parrying:** how should the player block with the pistols (proposed: sneak in
-   Meister Mode, front 120 degrees, -75 % damage)? Is a timed parry wanted?
-6. **Shinigami Pact:** give it on first login, and craftable again if lost (which recipe)?
-7. **Companion form:** should Liz and Patty fight in companion form, or only follow?
-8. **Proposed numbers:** cooldowns, pistol damage/fire rate/range, combo thresholds (8/16/24/32),
-   symmetry numbers, skill damage, boss health and calibration cost are proposals. Any you want
-   changed before they are built?
-9. **Mission rewards:** the request says rewards follow multiples of 8 but not what they are.
-   Souls as proposed, or something else (items, relics, max mana)?
-10. **Full Shinigami State:** besides full Death Cannon power, should it do more (a visual
-    form, a stat boost, a timed state)?
-11. **Black Blood Drop:** "increases your base power" is read as pistol and skill damage x1.2
-    (the Death Cannon scales with lines instead). OK?
-12. **Armor:** should the Formal Meister Suit include a helmet slot, should the Cloak of Nidhogg
-    replace the jacket (chest slot) or be worn over it, and should either have a set bonus?
-13. **Structure biomes:** cathedral, prison and mausoleum biomes as proposed, or specific places
-    (for example the mausoleum in the Nether)?
-14. **Relics in multiplayer:** every player who damaged the boss gets the relic, or only the
-    killer?
-15. **Cooldowns on death:** kept (proposed) or reset?
+## 9. Decisions on the open questions (answered 2026-12-06)
+
+"Claude's call" means the owner left the choice to Claude; these are the designs above and can
+be revisited like any other part of the spec.
+
+| # | Question | Decision |
+|---|---|---|
+| 1 | Voice lines | The project owner supplies the `.ogg` files. |
+| 2 | Subtitle languages | English, Japanese, Spanish and Chinese; shown in the game language. |
+| 3 | Casting skills | Claude's call: keys 1-5 cast while Meister Mode is on; hotbar keys and scrolling are off in Meister Mode. |
+| 4 | Dual shot damage | Claude's call: one shot at 2 x Liz's damage (8.0). |
+| 5 | Blocking | Claude's call: sneak in Meister Mode with both pistols, front 120 degrees, -75 % damage; no timed parry. |
+| 6 | Shinigami Pact | Claude's call: given on first login; craftable from 8 paper around a Minor Kishin Soul. |
+| 7 | Companion form | Owner: Liz and Patty follow Kid as NPCs and switch to pistols on command or when a condition is met. Claude chose the conditions (Phase D). |
+| 8 | Proposed numbers | Kept for now; the owner judges them in game and they may change if too hard or not fun. |
+| 9 | Mission rewards | Claude's call: Kishin souls as listed in Phase I. |
+| 10 | Full Shinigami State | Kept as full Death Cannon power; the owner judges it in game. |
+| 11 | Black Blood Drop | Claude's call: pistol and skill damage x1.2 (Death Cannon excluded). |
+| 12 | Armor | Claude's call: no helmet; the cloak takes the chest slot instead of the jacket; no set bonus. |
+| 13 | Structure biomes | Claude's call: as in Phase H. |
+| 14 | Relics in multiplayer | Claude's call: every player who damaged the boss gets one. |
+| 15 | Cooldowns on death | Claude's call: kept. |
+
+### Still open
+1. **Chinese:** Simplified (`zh_cn`) is assumed. Is Traditional (`zh_tw`) wanted as well?

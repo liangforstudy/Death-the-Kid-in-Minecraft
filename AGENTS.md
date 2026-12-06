@@ -5,7 +5,7 @@ Gradle 9.2, ModDevGradle (Legacy Forge), compiles for Java 17.
 
 ## Spec and roadmap
 - [`docs/spec.md`](docs/spec.md): what the mod does, phase by phase, with balance numbers,
-  acceptance criteria, asset names and open questions. Read the section for your phase before
+  acceptance criteria, asset names and the owner's decisions. Read the section for your phase before
   building it; code, tests and spec must agree.
 - [`docs/roadmap.md`](docs/roadmap.md): build order and status. Tick your step when its PR merges.
 
