@@ -79,10 +79,15 @@ After `/dtk reset`: `/dtk show` should read
 `Liz 100% | Patty 100% | Meister off | Contracted no`.
 
 ### T04 Mana regeneration
-1. `/dtk mana 0`, wait exactly 10 seconds (`wait`), `/dtk show`. Expect about 30 mana
-   (3 per second; accept 24–36).
-2. `/dtk rank S`, `/dtk mana 0`, wait 10 seconds, `/dtk show`. Expect about 40 (4 per second;
-   accept 34–46).
+Tool calls take a few seconds each, so don't rely on the wait being exactly 10 s. Measure the
+rate from the log: take the timestamp of the `Mana 0/...` line printed by `/dtk mana 0` and
+of the `/dtk show` line, and divide the mana gained by the seconds between them. Record mana,
+seconds and rate. One attempt per step; only retry if mana reached the max (then the rate
+can't be measured).
+1. `/dtk mana 0`, `wait` 10 seconds, `/dtk show`. Expect about 3 mana per second
+   (accept 2.4–3.6/s).
+2. `/dtk rank S`, `/dtk mana 0`, wait 10 seconds, `/dtk show`. Expect about 4 per second
+   (accept 3.4–4.6/s).
 3. `/dtk mana 95`, wait 5 seconds, `/dtk show`. Expect exactly 100 (never above max).
 4. `/dtk rank D`.
 
@@ -93,13 +98,16 @@ Run each and record the output:
 - `/dtk maxmana 1000` → `.../1000`. Then `/dtk maxmana 100` → mana drops to at most 100.
 - `/dtk lines 3` → `Sanzu 3/3`; `/dtk lines 4` → rejected.
 - `/dtk symmetry -100` → `Symmetry -100`; `/dtk symmetry 101` → rejected.
-- `/dtk pistol liz 30` → Liz 30%, Patty unchanged; `/dtk pistol both 100` → both 100%.
+- `/dtk pistol liz 30` → Liz 30%, Patty unchanged. `/dtk pistol patty 50` → Patty 50%,
+  Liz still 30%. `/dtk pistol both 100` → both 100%.
 - `/dtk rank s` (lowercase) → rejected; `/dtk rank B` → `Rank B`.
 - `/dtk meister true`, `/dtk contracted true` → on / yes.
 - `/dtk combo 12` → `(combo 12)`.
 Finish with `/dtk reset` and check T03's values again.
 
 ### T06 Absorbing souls
+(With subtitles on, absorbing also shows "Soul escapes" at the bottom right: that is the
+subtitle of the vanilla sound the mod plays, not a bug.)
 1. `/gamemode survival` (in creative the stack is not used up).
 2. `/item replace entity @s weapon.mainhand with deaththekid:minor_kishin_soul 5`.
 3. Use it once. Screenshot the action bar: expect
@@ -135,7 +143,8 @@ Finish with `/dtk reset` and check T03's values again.
 ### T10 Changing dimension
 1. `/execute in minecraft:the_nether run tp @s 0 120 0`, wait 3 seconds, `/dtk show` →
    same values as before.
-2. `/execute in minecraft:overworld run tp @s 0 100 0`, `/dtk show` → same again.
+2. `/execute in minecraft:overworld run spreadplayers 0 0 0 1 false @s` (lands on the surface;
+   a fixed height can put you inside a hill), `/dtk show` → same again.
 3. `/dtk reset`.
 
 ### T11 Soul drops (day)
