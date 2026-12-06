@@ -63,9 +63,13 @@ GUI = pixel / `guiScale` (every screenshot reports `guiScale`; it is 3 by defaul
   - Several keys: use ONE `simulate/keySequence` call (`"BACKSPACE*10 TAB ENTER"`; `*N`
     repeats, `+` makes a combo), never one tool call per key.
   - Replace a text field's content: `gui/setText` (`text`, optional `index`), not Backspace.
-  - Ctrl/Shift/Alt: Minecraft reads them from the physical keyboard, so injected modifiers
-    don't work in general. Ctrl+A/C/V/X on a focused text field are handled specially; for
-    Shift+click in inventories use `mc.gui.quickMoveItem(slot)` in `script/eval`.
+  - Shift/Ctrl/Alt and other held keys: `simulate/holdKey` (`key`, `state` `down`/`up`, optional
+    `seconds`). A held key counts as pressed everywhere Minecraft checks the keyboard: Shift+click
+    in inventories, "hold Shift" tooltips, Ctrl/Shift/Alt keybinds, F3 combos. Example: hold
+    `SHIFT`, click a slot, then `up`. Always release (`key` `all`, `state` `up` releases every
+    key; disconnecting also does). Combos in one go also work: `keySequence "ctrl+k"`.
+    Only the game sees these keys, never the real keyboard. Ctrl+A/C/V/X on a focused text
+    field act on the field directly.
 - `simulate/scroll` (optional x, y to scroll at), `simulate/mouseDrag`.
 - `gui/screenshot` (pass `path` to save it), `health`, `wait`.
 - `window/raise` (optional `auto`: true/false): bring the game window in front of other
