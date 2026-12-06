@@ -28,6 +28,8 @@ This builds every target. The jars are written to `versions/<target>/build/libs/
 ```bash
 ./gradlew :1.20.1-forge:runClient   # dev client with the mod loaded
 ./gradlew :1.20.1-forge:runServer   # dev server
+./gradlew :1.20.1-forge:test        # unit tests
+./gradlew :1.20.1-forge:runGameTestServer   # in-world GameTests, headless
 ```
 
 The project uses [Stonecutter](https://stonecutter.kikugie.dev/) so one source tree can build for several Minecraft versions and loaders. Targets are listed in `settings.gradle.kts`; each has its own `versions/<target>/gradle.properties` with the Minecraft, Forge, GeckoLib and PlayerAnimator versions. Shared mod properties live in the root `gradle.properties`. Each target's dev game folder is `run/<target>/`.

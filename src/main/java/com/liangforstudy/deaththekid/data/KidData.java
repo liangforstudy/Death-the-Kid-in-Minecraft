@@ -77,6 +77,24 @@ public class KidData {
 
     public boolean isAtManaCap() { return maxMana >= KidBalance.MANA_HARD_CAP; }
 
+    /** Result of absorbing souls: how many were used up and how much max mana they added. */
+    public record Absorbed(int souls, int maxManaGained) {}
+
+    /**
+     * Absorbs up to {@code wanted} souls of one tier, one at a time, stopping at the mana cap.
+     * Souls that would add nothing are not used. Does not change current mana.
+     */
+    public Absorbed absorbSouls(SoulTier tier, int wanted) {
+        int souls = 0;
+        int gained = 0;
+        while (souls < wanted && !isAtManaCap()) {
+            gained += addMaxMana(tier.maxManaBonus());
+            souls++;
+        }
+        if (souls > 0) addSoulsAbsorbed(souls);
+        return new Absorbed(souls, gained);
+    }
+
     public int getSoulsAbsorbed() { return soulsAbsorbed; }
 
     public void addSoulsAbsorbed(int count) {

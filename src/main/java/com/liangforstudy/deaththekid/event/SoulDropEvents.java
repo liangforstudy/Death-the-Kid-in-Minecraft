@@ -28,10 +28,9 @@ public final class SoulDropEvents {
         if (!(event.getSource().getEntity() instanceof Player)) return;
 
         boolean nightOfMadness = isNightOfMadness(level);
-        float chance = nightOfMadness ? KidBalance.SOUL_DROP_CHANCE_FULL_MOON : KidBalance.SOUL_DROP_CHANCE;
-        if (level.random.nextFloat() >= chance) return;
+        if (level.random.nextFloat() >= KidBalance.soulDropChance(nightOfMadness)) return;
 
-        int count = nightOfMadness ? KidBalance.SOUL_DROP_COUNT_FULL_MOON : KidBalance.SOUL_DROP_COUNT;
+        int count = KidBalance.soulDropCount(nightOfMadness);
         ItemStack souls = new ItemStack(ModItems.soulFor(tierOf(entity)), count);
         ItemEntity drop = new ItemEntity(level, entity.getX(), entity.getY() + 0.5, entity.getZ(), souls);
         drop.setDefaultPickUpDelay();

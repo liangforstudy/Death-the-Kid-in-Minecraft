@@ -41,6 +41,22 @@ jobs:
           chmod +x gradlew
           ./gradlew build --no-daemon
 
+      # Builds also run the unit tests (src/test). GameTests run in a headless server and
+      # fail the job if any test fails.
+      - name: GameTests
+        if: steps.check.outputs.gradle == 'true'
+        run: ./gradlew runGameTestServer --no-daemon
+
+      - name: Upload test reports
+        if: failure() && steps.check.outputs.gradle == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            versions/*/build/reports/tests/
+            run/*-gametest/logs/latest.log
+          if-no-files-found: ignore
+
       - name: Upload jar
         if: steps.check.outputs.gradle == 'true'
         uses: actions/upload-artifact@v4
