@@ -56,13 +56,9 @@ public class KishinSoulItem extends Item {
         }
 
         int wanted = player.isShiftKeyDown() ? stack.getCount() : 1;
-        int absorbed = 0;
-        int manaGained = 0;
-        while (absorbed < wanted && !data.isAtManaCap()) {
-            manaGained += data.addMaxMana(tier.maxManaBonus());
-            absorbed++;
-        }
-        data.addSoulsAbsorbed(absorbed);
+        KidData.Absorbed result = data.absorbSouls(tier, wanted);
+        int absorbed = result.souls();
+        int manaGained = result.maxManaGained();
         if (!player.getAbilities().instabuild) stack.shrink(absorbed);
 
         level.playSound(null, player.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.PLAYERS, 1.0f,

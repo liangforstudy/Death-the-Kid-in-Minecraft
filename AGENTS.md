@@ -53,6 +53,18 @@ Order: start the game first, then the agent (the bridge exits if nothing listens
 the agent, or reconnect its MCP server, if it started first). `run/1.20.1-forge/config/pendulum.json` has `mcp_enabled: true`, so the
 server starts with the game; the log says "MCP server auto-started on port 25566".
 
+### Automated tests (no game window, run in CI)
+Run these first; the in-game test below is for what needs eyes (menus, tooltips, textures).
+- Unit tests: `./gradlew :1.20.1-forge:test` (also part of `build`). `src/test/java`, JUnit 5,
+  for rules that don't need a world: `KidBalance` numbers, `KidData` limits, absorbing, saving,
+  death. Minecraft classes like `CompoundTag` are available.
+- GameTests: `./gradlew :1.20.1-forge:runGameTestServer` starts a headless server, runs every
+  `@GameTest` in `src/main/java/.../gametest/`, and fails the task if any fails (log:
+  `run/1.20.1-forge-gametest/logs/latest.log`). Template `empty` = a 7x5x7 stone floor
+  (`data/deaththekid/structures/empty.nbt`). Tests that change the time go in their own `batch`
+  with `@BeforeBatch`/`@AfterBatch`.
+- Every new rule with numbers in `docs/spec.md` gets a unit test or a GameTest in the same PR.
+
 ### Full mod test
 `tests/ingame/dtk-test.md` is the step-by-step in-game test of the mod; run it with the
 `/test-dtk` command (opencode and Claude Code). Reports go to `tests/ingame/reports/`

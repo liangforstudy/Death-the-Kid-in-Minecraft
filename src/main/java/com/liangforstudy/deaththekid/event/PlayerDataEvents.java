@@ -4,7 +4,6 @@ import com.liangforstudy.deaththekid.DeathTheKid;
 import com.liangforstudy.deaththekid.data.KidBalance;
 import com.liangforstudy.deaththekid.data.KidCapabilities;
 import com.liangforstudy.deaththekid.data.KidDataProvider;
-import com.liangforstudy.deaththekid.data.StyleRank;
 import com.liangforstudy.deaththekid.network.ModNetwork;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -64,9 +63,7 @@ public final class PlayerDataEvents {
 
         KidCapabilities.get(player).ifPresent(data -> {
             if (player.tickCount % 20 == 0 && player.isAlive()) {
-                int regen = KidBalance.MANA_REGEN_PER_SECOND;
-                if (data.getRank() == StyleRank.S) regen += KidBalance.MANA_REGEN_S_RANK_BONUS;
-                data.addMana(regen);
+                data.addMana(KidBalance.manaRegenPerSecond(data.getRank()));
             }
             if (data.isDirty()) ModNetwork.syncKidData(player, data);
         });

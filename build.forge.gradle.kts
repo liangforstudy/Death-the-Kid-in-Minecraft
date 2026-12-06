@@ -52,6 +52,19 @@ dependencies {
     }
 }
 
+// Unit tests (src/test): game rules that don't need a running world. `./gradlew test`.
+// In-world rules are covered by GameTests (src/main/java/.../gametest, `runGameTestServer`).
+dependencies {
+    testImplementation(platform("org.junit:junit-bom:5.10.2"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
+    testLogging { events("failed"); exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
+}
+
 legacyForge {
     version = "$mcVersion-${project.property("deps.forge")}"
 
@@ -72,6 +85,11 @@ legacyForge {
             server()
             programArgument("--nogui")
         }
+        // Headless server that runs every @GameTest in the mod, then exits (non-zero on failure).
+        register("gameTestServer") {
+            type = "gameTestServer"
+            gameDirectory = rootProject.file("run/${stonecutter.current.project}-gametest")
+        }
         register("data") {
             data()
             gameDirectory = rootProject.file("run-data")
@@ -82,6 +100,9 @@ legacyForge {
             )
         }
     }
+
+    // Unit tests compile against Minecraft too (KidData uses CompoundTag and Mth).
+    addModdingDependenciesTo(sourceSets["test"])
 
     mods {
         register(modId) {
