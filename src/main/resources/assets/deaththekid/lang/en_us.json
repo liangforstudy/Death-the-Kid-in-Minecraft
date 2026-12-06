@@ -8,5 +8,16 @@
   "tooltip.deaththekid.soul.bonus": "+%s Max Mana",
   "tooltip.deaththekid.soul.usage": "Right-click to absorb, sneak to absorb the stack",
   "message.deaththekid.soul.absorbed": "Absorbed %s soul(s): +%s Max Mana (now %s)",
-  "message.deaththekid.soul.at_cap": "Your Soul Wavelength is already at its limit (%s)"
+  "message.deaththekid.soul.at_cap": "Your Soul Wavelength is already at its limit (%s)",
+  "key.categories.deaththekid": "Death the Kid",
+  "key.deaththekid.transform": "Transform Liz and Patty",
+  "key.deaththekid.meister_mode": "Meister Mode",
+  "key.deaththekid.registry": "Shibusen Registry",
+  "key.deaththekid.cinematic": "Cinematic Mode",
+  "message.deaththekid.meister.on": "Meister Mode on: keys 1-5 cast skills",
+  "message.deaththekid.meister.off": "Meister Mode off",
+  "message.deaththekid.meister.no_contract": "Meister Mode needs a Shinigami Pact contract",
+  "message.deaththekid.meister.not_allowed": "You can't change Meister Mode right now",
+  "message.deaththekid.skill.not_available": "Skill %s is not available yet",
+  "message.deaththekid.not_available": "Not available yet"
 }

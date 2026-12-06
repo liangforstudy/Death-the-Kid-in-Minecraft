@@ -8,5 +8,16 @@
   "tooltip.deaththekid.soul.bonus": "+%s de maná máximo",
   "tooltip.deaththekid.soul.usage": "Clic derecho para absorber, agáchate para absorber la pila",
   "message.deaththekid.soul.absorbed": "Absorbiste %s alma(s): +%s de maná máximo (ahora %s)",
-  "message.deaththekid.soul.at_cap": "Tu longitud de onda del alma ya está en su límite (%s)"
+  "message.deaththekid.soul.at_cap": "Tu longitud de onda del alma ya está en su límite (%s)",
+  "key.categories.deaththekid": "Death the Kid",
+  "key.deaththekid.transform": "Transformar a Liz y Patty",
+  "key.deaththekid.meister_mode": "Modo Técnico",
+  "key.deaththekid.registry": "Registro de Shibusen",
+  "key.deaththekid.cinematic": "Modo cinemático",
+  "message.deaththekid.meister.on": "Modo Técnico activado: las teclas 1-5 lanzan habilidades",
+  "message.deaththekid.meister.off": "Modo Técnico desactivado",
+  "message.deaththekid.meister.no_contract": "El Modo Técnico necesita el contrato del Pacto Shinigami",
+  "message.deaththekid.meister.not_allowed": "Ahora no puedes cambiar el Modo Técnico",
+  "message.deaththekid.skill.not_available": "La habilidad %s aún no está disponible",
+  "message.deaththekid.not_available": "Aún no disponible"
 }

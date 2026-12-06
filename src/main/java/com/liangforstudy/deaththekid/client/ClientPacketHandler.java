@@ -14,6 +14,7 @@ public final class ClientPacketHandler {
         KidCapabilities.get(player).ifPresent(data -> {
             data.load(tag);
             data.clearDirty();
+            MeisterCamera.update(data.isMeisterMode());
         });
     }
 
