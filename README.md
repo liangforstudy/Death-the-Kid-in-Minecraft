@@ -2,6 +2,11 @@
 
 A Minecraft Java Edition **1.20.1 Forge** mod that brings Death the Kid from *Soul Eater* into the game: Liz and Patty, Meister Mode skills, the Lines of Sanzu, symmetry-driven combat, and bosses with their own structures.
 
+## Design
+
+- [Design spec](docs/spec.md): every feature, its numbers and how it is tested
+- [Roadmap](docs/roadmap.md): build order and progress
+
 ## Requirements
 
 - Minecraft 1.20.1 with Forge 47.x (built against 47.4.28)
