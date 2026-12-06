@@ -1,6 +1,6 @@
 package com.liangforstudy.deaththekid.server;
 
-import com.liangforstudy.deaththekid.data.KidCapabilities;
+import com.liangforstudy.deaththekid.platform.Platform;
 import com.liangforstudy.deaththekid.data.KidData;
 import com.liangforstudy.deaththekid.data.MeisterMode;
 import net.minecraft.network.chat.Component;
@@ -16,7 +16,7 @@ import java.util.Optional;
 public final class MeisterModeHandler {
 
     public static MeisterMode.Result toggle(Player player) {
-        Optional<KidData> data = KidCapabilities.get(player);
+        Optional<KidData> data = Platform.kidData(player);
         if (data.isEmpty()) return MeisterMode.Result.NOT_ALLOWED;
         MeisterMode.Result result = MeisterMode.toggle(data.get(), player.isAlive(), player.isSpectator());
         player.displayClientMessage(Component.translatable(result.messageKey()), true);

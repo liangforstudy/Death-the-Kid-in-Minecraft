@@ -53,7 +53,7 @@ dependencies {
 }
 
 // Unit tests (src/test): game rules that don't need a running world. `./gradlew test`.
-// In-world rules are covered by GameTests (src/main/java/.../gametest, `runGameTestServer`).
+// In-world rules are covered by GameTests (src/main/java/.../platform/forge/gametest, `runGameTestServer`).
 dependencies {
     testImplementation(platform("org.junit:junit-bom:5.10.2"))
     testImplementation("org.junit.jupiter:junit-jupiter")

@@ -1,10 +1,10 @@
-package com.liangforstudy.deaththekid.gametest;
+package com.liangforstudy.deaththekid.platform.forge.gametest;
 
 import com.liangforstudy.deaththekid.DeathTheKid;
-import com.liangforstudy.deaththekid.data.KidCapabilities;
+import com.liangforstudy.deaththekid.platform.Platform;
 import com.liangforstudy.deaththekid.data.KidData;
 import com.liangforstudy.deaththekid.data.SoulTier;
-import com.liangforstudy.deaththekid.event.SoulDropEvents;
+import com.liangforstudy.deaththekid.server.SoulDrops;
 import com.liangforstudy.deaththekid.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.AfterBatch;
@@ -56,7 +56,7 @@ public final class SoulGameTests {
 
     private static void expectTier(GameTestHelper helper, EntityType<? extends Mob> type, SoulTier expected) {
         Mob mob = helper.spawnWithNoFreeWill(type, MOB_POS);
-        SoulTier actual = SoulDropEvents.tierOf(mob);
+        SoulTier actual = SoulDrops.tierOf(mob);
         mob.discard();
         helper.assertTrue(actual == expected, type.getDescriptionId() + ": expected " + expected + ", got " + actual);
     }
@@ -75,7 +75,7 @@ public final class SoulGameTests {
 
     @GameTest(template = EMPTY, batch = NIGHT, timeoutTicks = 60)
     public static void playerKillOnFullMoonDropsTwoSouls(GameTestHelper helper) {
-        helper.assertTrue(SoulDropEvents.isNightOfMadness(helper.getLevel()), "should be the Night of Madness");
+        helper.assertTrue(SoulDrops.isNightOfMadness(helper.getLevel()), "should be the Night of Madness");
         killByPlayer(helper, EntityType.ZOMBIE);
         helper.succeedWhen(() -> expectSouls(helper, ModItems.soulFor(SoulTier.MINOR), 2));
     }
@@ -162,7 +162,7 @@ public final class SoulGameTests {
     }
 
     private static KidData data(GameTestHelper helper, LivingEntity player) {
-        KidData data = KidCapabilities.get((Player) player).orElse(null);
+        KidData data = Platform.kidData((Player) player).orElse(null);
         if (data == null) throw new net.minecraft.gametest.framework.GameTestAssertException("player has no KidData capability");
         return data;
     }

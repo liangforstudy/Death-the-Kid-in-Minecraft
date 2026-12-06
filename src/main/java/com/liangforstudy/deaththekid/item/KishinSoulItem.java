@@ -1,7 +1,7 @@
 package com.liangforstudy.deaththekid.item;
 
 import com.liangforstudy.deaththekid.data.KidBalance;
-import com.liangforstudy.deaththekid.data.KidCapabilities;
+import com.liangforstudy.deaththekid.platform.Platform;
 import com.liangforstudy.deaththekid.data.KidData;
 import com.liangforstudy.deaththekid.data.SoulTier;
 import net.minecraft.network.chat.Component;
@@ -45,7 +45,7 @@ public class KishinSoulItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (level.isClientSide) return InteractionResultHolder.success(stack);
 
-        Optional<KidData> maybeData = KidCapabilities.get(player);
+        Optional<KidData> maybeData = Platform.kidData(player);
         if (maybeData.isEmpty()) return InteractionResultHolder.pass(stack);
         KidData data = maybeData.get();
 

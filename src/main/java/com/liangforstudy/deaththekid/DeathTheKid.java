@@ -1,9 +1,6 @@
 package com.liangforstudy.deaththekid;
 
-import com.liangforstudy.deaththekid.network.ModNetwork;
-import com.liangforstudy.deaththekid.registry.ModCreativeTabs;
-import com.liangforstudy.deaththekid.registry.ModItems;
-import com.liangforstudy.deaththekid.registry.ModSounds;
+import com.liangforstudy.deaththekid.platform.forge.ForgePlatform;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -19,17 +16,9 @@ public class DeathTheKid {
 
     public DeathTheKid() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
-
-        ModItems.ITEMS.register(modBus);
-        ModSounds.SOUNDS.register(modBus);
-        ModCreativeTabs.TABS.register(modBus);
-
-        modBus.addListener(this::commonSetup);
-    }
-
-    private void commonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(ModNetwork::register);
-        LOGGER.info("Death the Kid loaded. Symmetry is order.");
+        // Everything loader-specific is wired in platform/forge (docs/spec.md, Phase C2).
+        ForgePlatform.init(modBus);
+        modBus.addListener((FMLCommonSetupEvent event) -> LOGGER.info("Death the Kid loaded. Symmetry is order."));
     }
 
     public static ResourceLocation id(String path) {

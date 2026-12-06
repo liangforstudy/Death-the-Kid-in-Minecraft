@@ -17,7 +17,7 @@ gains the step's tests, `/dtk` can read and set its new data, and this checklist
 - [x] **C1 - Keybinds, Meister Mode, languages:** R, V, J, K registered and rebindable; V toggles
   Meister Mode on the server, third-person camera, keys 1-5 reserved for skills; `ja_jp` and
   `zh_cn` language files added for every existing string.
-- [ ] **C2 - Platform wrappers:** networking, registration, player data access and event glue
+- [x] **C2 - Platform wrappers:** networking, registration, player data access and event glue
   behind `platform/` interfaces, Forge implementation in `platform/forge/`; game logic without
   loader imports. Done before C3 so every new packet is written once against the wrapper.
 - [ ] **C3 - Skill framework and server-checked packets:** cast packets the server re-checks

@@ -98,7 +98,7 @@ accepted/completed missions, and boss clues found.
 `SOUL_DROP_CHANCE` (35 %), count `SOUL_DROP_COUNT` (1). During the **Night of Madness**
 (a dimension with sky light, night time, moon phase 0 = full moon) the chance is
 `SOUL_DROP_CHANCE_FULL_MOON` (100 %) and the count `SOUL_DROP_COUNT_FULL_MOON` (2).
-Tier (`SoulDropEvents.tierOf`), first match wins:
+Tier (`SoulDrops.tierOf`), first match wins:
 1. Boss: `forge:bosses` or `deaththekid:boss_soul_mobs` (Warden).
 2. Elite: `deaththekid:elite_soul_mobs` (evoker, ravager, piglin brute, elder guardian).
 3. Corrupted: `deaththekid:corrupted_soul_mobs` (wither skeleton, husk, stray, drowned,
@@ -169,6 +169,15 @@ Acceptance:
   data attachments, Fabric its attachment API).
 - Event hooks: the Forge event subscribers live in `platform.forge` and call plain game-logic
   classes (`ManaRegen`, `SoulDrops`, ...), which import no loader classes.
+
+As built (C2): `Platform` holds the three services, installed by `ForgePlatform.init` from the
+`@Mod` constructor before `ModRegistries.init()` loads the `registry/` classes. Packets are
+registered in `network/ModPackets` (with `PROTOCOL_VERSION`); game logic is in
+`server/PlayerDataHooks`, `server/SoulDrops`, `client/ClientInput`; key mappings are plain
+vanilla `KeyMapping`s that the Forge hook marks in-game only. GameTests live in
+`platform/forge/gametest/` because Forge's `@GameTestHolder` registers them. The forge boss tag
+is built by id (`ModTags.LOADER_BOSSES`). CI fails if a loader import appears outside
+`platform/<loader>/` and `DeathTheKid.java`.
 
 Design decision: wrappers come before the skill packets, so every packet after this is
 written once against the wrapper rather than rewritten during a port.
@@ -548,7 +557,7 @@ project owner before enabling any new target.
 | What | Where |
 |---|---|
 | Player data, rules, balance | `data/` (`KidData`, `KidBalance`, `SoulTier`, `StyleRank`) |
-| Loader glue (events, capability, networking, registration) | `platform/forge/` (after C2; today `event/`, `network/`, `registry/`, `data/KidCapabilities`) |
+| Loader glue (events, capability, networking, registration) | `platform/forge/` (`ForgeCommonEvents`, `ForgeClientEvents`, `ForgeNetwork`, `ForgeRegistry`, `ForgePlayerData`, GameTests) |
 | Items, blocks, entities | `item/`, `block/`, `entity/` |
 | Skills | `skill/` (one class per skill, plus the framework) |
 | Client-only (HUD, screens, renderers, keybinds) | `client/` |

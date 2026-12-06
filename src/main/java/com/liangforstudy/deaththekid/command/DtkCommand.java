@@ -2,10 +2,10 @@ package com.liangforstudy.deaththekid.command;
 
 import com.liangforstudy.deaththekid.DeathTheKid;
 import com.liangforstudy.deaththekid.data.KidBalance;
-import com.liangforstudy.deaththekid.data.KidCapabilities;
+import com.liangforstudy.deaththekid.platform.Platform;
 import com.liangforstudy.deaththekid.data.KidData;
 import com.liangforstudy.deaththekid.data.StyleRank;
-import com.liangforstudy.deaththekid.network.ModNetwork;
+import com.liangforstudy.deaththekid.network.KidSync;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -16,9 +16,6 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -36,13 +33,7 @@ import java.util.function.Consumer;
  * /dtk reset
  * </pre>
  */
-@Mod.EventBusSubscriber(modid = DeathTheKid.MOD_ID)
 public final class DtkCommand {
-
-    @SubscribeEvent
-    public static void onRegisterCommands(RegisterCommandsEvent event) {
-        register(event.getDispatcher());
-    }
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         LiteralArgumentBuilder<CommandSourceStack> rank = Commands.literal("rank");
@@ -94,19 +85,19 @@ public final class DtkCommand {
 
     private static int edit(CommandContext<CommandSourceStack> ctx, Consumer<KidData> change) throws CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
-        Optional<KidData> data = KidCapabilities.get(player);
+        Optional<KidData> data = Platform.kidData(player);
         if (data.isEmpty()) {
             ctx.getSource().sendFailure(Component.literal("No Death the Kid data on this player."));
             return 0;
         }
         change.accept(data.get());
-        ModNetwork.syncKidData(player, data.get());
+        KidSync.sync(player, data.get());
         return show(ctx.getSource());
     }
 
     private static int show(CommandSourceStack source) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
-        Optional<KidData> maybe = KidCapabilities.get(player);
+        Optional<KidData> maybe = Platform.kidData(player);
         if (maybe.isEmpty()) {
             source.sendFailure(Component.literal("No Death the Kid data on this player."));
             return 0;
