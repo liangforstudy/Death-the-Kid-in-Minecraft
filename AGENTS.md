@@ -103,7 +103,16 @@ GUI = pixel / `guiScale` (every screenshot reports `guiScale`; it is 3 by defaul
   text (e.g. `日本語`, `Death the Kid`) scrolls to the row and selects it; if nothing matches,
   the error lists the rows it saw. `gui/enumerateWidgets` reports each list's `rows` (index,
   text, x, y, width, height, `visible`) and, for visible rows, their buttons in `widgets` (Key
-  Binds: the key button and `Reset`), so you can click them directly.
+  Binds: the key button and `Reset`), so you can click them directly. Widgets and rows also
+  carry `centerX`/`centerY`. `gui/enumerateWidgets` takes optional `filter` (keep only widgets
+  and rows whose text contains it, case-insensitive; a list stays only if a row matches, with
+  only the matching rows) and `visibleOnly` (drop off-screen rows) — use them instead of
+  downloading the full 100+ row dumps. `gui/clickInRow` with `row` + `button` texts (partial,
+  case-insensitive; button exact match first) scrolls the row into view and clicks the button's
+  centre in one call, e.g. row `Meister Mode`, button `V` or `Reset` in Key Binds. Note: after
+  restarting the game with a new Pendulum jar, a running agent session still has the old tool
+  schemas cached (`_` params, no `clickInRow`) even though the bridge reconnects; the new
+  parameters/tool need a fresh agent session to appear in its tool list.
 - Selected hotbar slot: `script/eval` with `mc.inv.getSelectedSlot()` (1-9).
 - `simulate/scroll` (optional x, y to scroll at), `simulate/mouseDrag`.
 - `gui/screenshot` (pass `path` to save it), `health`, `wait`.
