@@ -51,5 +51,4 @@ gains the step's tests, `/dtk` can read and set its new data, and this checklist
 ## Waiting on the project owner
 The design questions were answered on 2026-12-06 ([`spec.md` section 9](spec.md#9-decisions-on-the-open-questions-answered-2026-12-06)).
 Nothing blocks Phase C. Still needed later: the `.ogg` voice and sound files (Phase K), the
-owner's in-game verdict on the balance numbers (Phase L), and whether Traditional Chinese is
-wanted.
+owner's in-game verdict on the balance numbers (Phase L).
