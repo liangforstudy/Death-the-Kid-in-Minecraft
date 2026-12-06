@@ -49,9 +49,15 @@ Build it with `./gradlew :1.20.1-forge:build` in the fork and copy
 `libs/pendulum-<deps.pendulum>.jar` here (`deps.pendulum` is in
 `versions/1.20.1-forge/gradle.properties`).
 
-Order: start the game first, then the agent (the bridge exits if nothing listens; restart
-the agent, or reconnect its MCP server, if it started first). `run/1.20.1-forge/config/pendulum.json` has `mcp_enabled: true`, so the
-server starts with the game; the log says "MCP server auto-started on port 25566".
+Order no longer matters much: `tools/pendulum-mcp-bridge.js` now retries (1 s) and buffers
+stdin while the game is down, and reconnects when the game restarts, instead of exiting
+(the upstream bridge exited on the first refused connection, which is why the agent had to
+be restarted whenever it started before `runClient`). If the `pendulum` tools are still
+missing after the game is up (e.g. the game took longer than opencode's 120 s MCP timeout
+in `opencode.json` to start listening), reconnect the server with `/mcps` in opencode
+(or reconnect the MCP server in Claude Code) rather than restarting the agent.
+`run/1.20.1-forge/config/pendulum.json` has `mcp_enabled: true`, so the server starts with
+the game; the log says "MCP server auto-started on port 25566".
 
 ### Automated tests (no game window, run in CI)
 Run these first; the in-game test below is for what needs eyes (menus, tooltips, textures).
@@ -93,6 +99,12 @@ GUI = pixel / `guiScale` (every screenshot reports `guiScale`; it is 3 by defaul
     key; disconnecting also does). Combos in one go also work: `keySequence "ctrl+k"`.
     Only the game sees these keys, never the real keyboard. Ctrl+A/C/V/X on a focused text
     field act on the field directly.
+- Lists (Language, Mods, Key Binds, world list): `simulate/selectListItem` with part of the row
+  text (e.g. `日本語`, `Death the Kid`) scrolls to the row and selects it; if nothing matches,
+  the error lists the rows it saw. `gui/enumerateWidgets` reports each list's `rows` (index,
+  text, x, y, width, height, `visible`) and, for visible rows, their buttons in `widgets` (Key
+  Binds: the key button and `Reset`), so you can click them directly.
+- Selected hotbar slot: `script/eval` with `mc.inv.getSelectedSlot()` (1-9).
 - `simulate/scroll` (optional x, y to scroll at), `simulate/mouseDrag`.
 - `gui/screenshot` (pass `path` to save it), `health`, `wait`.
 - `window/raise` (optional `auto`: true/false): bring the game window in front of other

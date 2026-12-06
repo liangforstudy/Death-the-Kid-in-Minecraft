@@ -27,13 +27,13 @@ Tips for these tests:
   right; third person from behind shows your character's back; third person front shows its face.
 - Action-bar text fades after about 2 seconds: press the key and take the screenshot right after,
   in back-to-back calls.
-- Selected hotbar slot: the white frame in the hotbar in a screenshot, or
-  `script/eval` with `mc.player.getSelectedSlot()` if it exists (say which you used).
-- Controls: `gui/clickButton` with the button text; in the Key Binds list use `simulate/scroll`
-  over the list to reach "Death the Kid", then `gui/enumerateWidgets` to find the buttons.
-- Language list: `simulate/selectListItem` with the language name as shown
-  (`日本語 (日本)`, `Español (España)`, `简体中文 (中国大陆)`, `English (US)`), then `Done`, then
-  `wait` 5 seconds. Scroll the list if needed.
+- Selected hotbar slot: `script/eval` with `mc.inv.getSelectedSlot()` (1-9); confirm with
+  the white frame in a screenshot.
+- Controls: `gui/clickButton` with the button text. In Key Binds, `simulate/selectListItem`
+  with `Meister Mode` scrolls to that row; `gui/enumerateWidgets` then lists its key button and
+  `Reset` with positions.
+- Language list: `simulate/selectListItem` with the language name (`日本語`, `Español`,
+  `简体中文`, `English (US)`), then `Done`, then `wait` 5 seconds.
 
 Write the report as the test file describes, in
 `tests/ingame/reports/c1_<YYYY-MM-DD_HHMM>_<model name>/report.md`, with the model you are
