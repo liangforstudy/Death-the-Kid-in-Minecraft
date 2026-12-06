@@ -16,6 +16,11 @@ The build uses Stonecutter 0.7, laid out like our Pendulum fork. `src/` is share
 - Always name the target in task paths (`:1.20.1-forge:runClient`): a bare `runClient` would
   start every target.
 
+## Textures
+Item textures are in `src/main/resources/assets/deaththekid/textures/item/` (placeholders for
+now). Before drawing or replacing any, read `docs/textures.md`: square power-of-two sizes
+(16×16 preferred, 32×32 or 64×64), transparent PNG, file names, animation, original art only.
+
 ## Build and run
 - Build: `./gradlew build` (all targets; jars in `versions/<target>/build/libs/`).
 - Dev client: `./gradlew :1.20.1-forge:runClient` (game dir `run/1.20.1-forge/`, 1280x720
