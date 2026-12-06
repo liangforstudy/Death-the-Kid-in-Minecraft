@@ -44,8 +44,14 @@ GUI = pixel / `guiScale` (every screenshot reports `guiScale`; it is 3 by defaul
 - Hover: `gui/hover` (x, y) moves the in-game cursor without clicking and returns what is
   there: the widget, and in inventories the hovered slot with item id, count, name and the
   full tooltip text. The tooltip also shows in the next screenshot.
-- Keyboard: `simulate/pressKey` (e.g. `E` opens the inventory, `ESC` closes it),
-  `simulate/typeText` (types into the focused text field), `simulate/hotkey`.
+- Keyboard: `simulate/pressKey` (e.g. `E` opens the inventory, `ESC` closes it; optional
+  `times`), `simulate/typeText` (types into the focused text field), `simulate/hotkey`.
+  - Several keys: use ONE `simulate/keySequence` call (`"BACKSPACE*10 TAB ENTER"`; `*N`
+    repeats, `+` makes a combo), never one tool call per key.
+  - Replace a text field's content: `gui/setText` (`text`, optional `index`), not Backspace.
+  - Ctrl/Shift/Alt: Minecraft reads them from the physical keyboard, so injected modifiers
+    don't work in general. Ctrl+A/C/V/X on a focused text field are handled specially; for
+    Shift+click in inventories use `mc.gui.quickMoveItem(slot)` in `script/eval`.
 - `simulate/scroll` (optional x, y to scroll at), `simulate/mouseDrag`.
 - `gui/screenshot` (pass `path` to save it), `health`, `wait`.
 - `window/raise` (optional `auto`: true/false): bring the game window in front of other

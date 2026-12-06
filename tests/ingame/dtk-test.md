@@ -141,9 +141,11 @@ Finish with `/dtk reset` and check T03's values again.
 ### T11 Soul drops (day)
 Stand on open ground. Clear items first: `/kill @e[type=item]`, and empty soul items with
 `/clear @s deaththekid:minor_kishin_soul`.
-1. `/time set 1000` (day). Summon 20 zombies 2 blocks away one at a time and kill each:
-   `/summon zombie ~2 ~ ~ {NoAI:1b}` then the `/damage ... by @s` command above. Wait 3 seconds
-   so the drops are picked up (stand still; items are picked up within 2 blocks).
+1. `/time set 1000` (day). Summon 20 zombies on your own position one at a time and kill each:
+   `/summon zombie ~ ~ ~ {NoAI:1b}` then the `/damage ... by @s` command above, both in one
+   `script/eval`. Drops then land on you; wait 3 seconds for pickup. (Mobs 2 blocks away drop
+   just outside pickup range, so counts come out too low.) If in doubt, `/kill @e[type=item]`
+   after counting and report how many item entities were still on the ground.
 2. `/clear @s deaththekid:minor_kishin_soul 0`. Expect roughly 35% of 20 = 7 souls
    (anything from 2 to 13 is normal luck; 0 or 20 is a failure). Record the number.
 3. Not a player kill: summon 5 zombies and `/kill @e[type=zombie]` → no new souls.
