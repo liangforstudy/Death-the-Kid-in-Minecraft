@@ -6,7 +6,7 @@ Read `AGENTS.md` and the "Rules" and "How to do things" sections of the test fil
 and follow them exactly.
 
 If the `pendulum` tools are missing or `health` fails, the game is not running: tell me to
-start it with `./gradlew runClient` and stop.
+start it with `./gradlew :1.20.1-forge:runClient` and stop.
 
 Context: a first run (Claude Sonnet 4.5, 2026-11-23) stopped after T08. Since then the death
 bug and the stray CR in `/dtk show` were fixed, and soul tags now win over the 40-health
@@ -15,7 +15,7 @@ elite rule. This batch re-checks those fixes and finishes the rest.
 Run only these, in order:
 1. Setup steps 1-5. If a world is open, first use the pause menu's `Save and Quit to Title`.
    Create a fresh world named `DTK Batch 2`. Never use another world.
-2. T03 Starting values. Also confirm `/dtk show` in `run/logs/latest.log` has no `\r`
+2. T03 Starting values. Also confirm `/dtk show` in `run/1.20.1-forge/logs/latest.log` has no `\r`
    before the line break (the CR fix).
 3. T06 Absorbing souls, steps 1-4. Use `mc.player.use()` exactly once per "use";
    NOT `useItem()`. Quote the `/clear ... 0` counts after each step.

@@ -20,7 +20,7 @@ Kishin Soul drops, tiers and absorbing, and data kept across death, save/reload 
 
 ## How to do things
 - **Run a command:** `script/eval` with `mc.executeCommand('/dtk show')`. It runs as the player.
-- **Read command output:** chat lines are written to `run/logs/latest.log` as
+- **Read command output:** chat lines are written to `run/1.20.1-forge/logs/latest.log` as
   `[System] [CHAT] <text>`. After a command, wait 1 second and read the last few `[CHAT]` lines
   of that file. `/dtk show` prints two lines:
   `Mana <m>/<max> | Souls <n> | Sanzu <l>/3 | Rank <r> (combo <c>) | Symmetry <s>` and
@@ -37,12 +37,12 @@ Kishin Soul drops, tiers and absorbing, and data kept across death, save/reload 
   `/item replace entity @s weapon.mainhand with <item> <n>` (or `mc.inv.selectHotbar(1-9)`).
 - **Kill a mob as the player** (souls only drop for player kills):
   `/damage @e[type=<mob>,limit=1,sort=nearest] 1000 minecraft:player_attack by @s`.
-- Errors from the mod: search `run/logs/latest.log` for `deaththekid` together with
+- Errors from the mod: search `run/1.20.1-forge/logs/latest.log` for `deaththekid` together with
   `ERROR`, `Exception` or `Caused by`.
 
 ## Setup
 1. `health`. If it fails, the game is not running: report BLOCKED for everything and stop.
-2. Note the mod version (Mods screen or `run/logs/latest.log`: `Death the Kid`) and the
+2. Note the mod version (Mods screen or `run/1.20.1-forge/logs/latest.log`: `Death the Kid`) and the
    project commit (`git rev-parse --short HEAD`) for the report.
 3. Get into a fresh test world: if on the title screen, Singleplayer → Create New World →
    name it `DTK Test` → click `Game Mode` until it says Creative → `Allow Cheats: ON` →
@@ -168,8 +168,8 @@ Stand on open ground. Clear items first: `/kill @e[type=item]`, and empty soul i
 3. `/time set 1000`.
 
 ### T13 Errors
-Search `run/logs/latest.log` for errors and exceptions mentioning `deaththekid`, and for any
-crash report in `run/crash-reports/` newer than the test start. Copy the first lines of each.
+Search `run/1.20.1-forge/logs/latest.log` for errors and exceptions mentioning `deaththekid`, and for any
+crash report in `run/1.20.1-forge/crash-reports/` newer than the test start. Copy the first lines of each.
 
 ## Report
 Create a run folder `tests/ingame/reports/<YYYY-MM-DD_HHMM>/` and write `report.md` there,

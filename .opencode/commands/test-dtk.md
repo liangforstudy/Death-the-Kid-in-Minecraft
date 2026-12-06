@@ -6,6 +6,6 @@ Run the in-game test in `tests/ingame/dtk-test.md` against the running dev clien
 including the report at the end. Only test and report: do not change code or config.
 
 If the `pendulum` tools are missing or `health` fails, the game is not running: tell me to
-start it with `./gradlew runClient` and stop.
+start it with `./gradlew :1.20.1-forge:runClient` and stop.
 
 $ARGUMENTS

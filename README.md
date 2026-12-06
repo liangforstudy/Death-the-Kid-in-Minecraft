@@ -16,16 +16,16 @@ Requirements: a JDK 17 or newer and internet access on the first Gradle run. The
 ./gradlew build
 ```
 
-The mod jar is written to `build/libs/`. GitHub Actions builds every push and pull request and attaches the jar to the run as the `death-the-kid` artifact.
+This builds every target. The jars are written to `versions/<target>/build/libs/` (today the only target is `1.20.1-forge`). GitHub Actions builds every push and pull request and attaches the jar to the run as the `death-the-kid` artifact.
 
 ## Development
 
 ```bash
-./gradlew runClient   # dev client with the mod loaded
-./gradlew runServer   # dev server
+./gradlew :1.20.1-forge:runClient   # dev client with the mod loaded
+./gradlew :1.20.1-forge:runServer   # dev server
 ```
 
-Versions for Forge, GeckoLib and PlayerAnimator live in `gradle.properties`.
+The project uses [Stonecutter](https://stonecutter.kikugie.dev/) so one source tree can build for several Minecraft versions and loaders. Targets are listed in `settings.gradle.kts`; each has its own `versions/<target>/gradle.properties` with the Minecraft, Forge, GeckoLib and PlayerAnimator versions. Shared mod properties live in the root `gradle.properties`. Each target's dev game folder is `run/<target>/`.
 
 ## License
 
