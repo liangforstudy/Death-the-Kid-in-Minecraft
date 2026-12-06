@@ -624,7 +624,7 @@ be revisited like any other part of the spec.
 | # | Question | Decision |
 |---|---|---|
 | 1 | Voice lines | The project owner supplies the `.ogg` files. |
-| 2 | Subtitle languages | English, Japanese, Spanish and Chinese; shown in the game language. |
+| 2 | Subtitle languages | English, Japanese, Spanish and Simplified Chinese (`zh_cn` only, no `zh_tw`); shown in the game language. |
 | 3 | Casting skills | Claude's call: keys 1-5 cast while Meister Mode is on; hotbar keys and scrolling are off in Meister Mode. |
 | 4 | Dual shot damage | Claude's call: one shot at 2 x Liz's damage (8.0). |
 | 5 | Blocking | Claude's call: sneak in Meister Mode with both pistols, front 120 degrees, -75 % damage; no timed parry. |
@@ -638,6 +638,3 @@ be revisited like any other part of the spec.
 | 13 | Structure biomes | Claude's call: as in Phase H. |
 | 14 | Relics in multiplayer | Claude's call: every player who damaged the boss gets one. |
 | 15 | Cooldowns on death | Claude's call: kept. |
-
-### Still open
-1. **Chinese:** Simplified (`zh_cn`) is assumed. Is Traditional (`zh_tw`) wanted as well?
