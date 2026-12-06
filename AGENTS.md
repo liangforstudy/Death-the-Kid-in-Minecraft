@@ -1,12 +1,30 @@
 # Death the Kid in Minecraft — agent notes
 
 Forge 1.20.1 (47.4.28) mod, `modId` `deaththekid`, package `com.liangforstudy.deaththekid`.
-ForgeGradle 6, Gradle 8.8, compiles for Java 17. Versions live in `gradle.properties`.
+Gradle 9.2, ModDevGradle (Legacy Forge), compiles for Java 17.
+
+## Stonecutter (multi-version)
+The build uses Stonecutter 0.7, laid out like our Pendulum fork. `src/` is shared; each target
+(`<mc>-<loader>`) is a Gradle project under `versions/`. Today there is one: `1.20.1-forge`.
+- Targets: `settings.gradle.kts`. Per-target versions (Minecraft, Forge, GeckoLib, PlayerAnimator,
+  Pendulum): `versions/<target>/gradle.properties`. Shared mod properties: root `gradle.properties`.
+- Buildscript per loader: `build.forge.gradle.kts` (add `build.neoforge.gradle.kts` /
+  `build.fabric.gradle.kts` when those targets come).
+- Version-specific code uses Stonecutter comments, e.g. `//? if >=1.21 {` ... `//?} else {` ...
+  `//?}`, and `//? if forge {` for the loader. Commit with the active version set back to
+  `1.20.1-forge` (`stonecutter.gradle.kts`).
+- Always name the target in task paths (`:1.20.1-forge:runClient`): a bare `runClient` would
+  start every target.
+
+## Textures
+Item textures are in `src/main/resources/assets/deaththekid/textures/item/` (placeholders for
+now). Before drawing or replacing any, read `docs/textures.md`: square power-of-two sizes
+(16×16 preferred, 32×32 or 64×64), transparent PNG, file names, animation, original art only.
 
 ## Build and run
-- Build: `./gradlew build` (jar in `build/libs/`).
-- Dev client: `./gradlew runClient` (game dir `run/`, 1280x720 window). It is at the main
-  menu once a fresh `run/logs/latest.log` contains "Sound engine started" (check the log's
+- Build: `./gradlew build` (all targets; jars in `versions/<target>/build/libs/`).
+- Dev client: `./gradlew :1.20.1-forge:runClient` (game dir `run/1.20.1-forge/`, 1280x720
+  window). It is at the main menu once a fresh `run/1.20.1-forge/logs/latest.log` contains "Sound engine started" (check the log's
   first timestamp changed, or you may read the previous run's log). The first run decompiles
   Minecraft and takes several minutes. Run only one Gradle build at a time.
 
@@ -22,10 +40,11 @@ Pendulum comes from our fork, https://github.com/liangforstudy/Pendulum (branch
 handlers, so it works with the game window in the background and never moves the OS cursor.
 Build it with `./gradlew :1.20.1-forge:build` in the fork and copy
 `versions/1.20.1-forge/build/libs/pendulum-<ver>-1.20.1-forge.jar` to
-`libs/pendulum-<pendulum_version>.jar` here (`pendulum_version` is in `gradle.properties`).
+`libs/pendulum-<deps.pendulum>.jar` here (`deps.pendulum` is in
+`versions/1.20.1-forge/gradle.properties`).
 
 Order: start the game first, then the agent (the bridge exits if nothing listens; restart
-the agent, or reconnect its MCP server, if it started first). `run/config/pendulum.json` has `mcp_enabled: true`, so the
+the agent, or reconnect its MCP server, if it started first). `run/1.20.1-forge/config/pendulum.json` has `mcp_enabled: true`, so the
 server starts with the game; the log says "MCP server auto-started on port 25566".
 
 ### Full mod test
@@ -49,15 +68,19 @@ GUI = pixel / `guiScale` (every screenshot reports `guiScale`; it is 3 by defaul
   - Several keys: use ONE `simulate/keySequence` call (`"BACKSPACE*10 TAB ENTER"`; `*N`
     repeats, `+` makes a combo), never one tool call per key.
   - Replace a text field's content: `gui/setText` (`text`, optional `index`), not Backspace.
-  - Ctrl/Shift/Alt: Minecraft reads them from the physical keyboard, so injected modifiers
-    don't work in general. Ctrl+A/C/V/X on a focused text field are handled specially; for
-    Shift+click in inventories use `mc.gui.quickMoveItem(slot)` in `script/eval`.
+  - Shift/Ctrl/Alt and other held keys: `simulate/holdKey` (`key`, `state` `down`/`up`, optional
+    `seconds`). A held key counts as pressed everywhere Minecraft checks the keyboard: Shift+click
+    in inventories, "hold Shift" tooltips, Ctrl/Shift/Alt keybinds, F3 combos. Example: hold
+    `SHIFT`, click a slot, then `up`. Always release (`key` `all`, `state` `up` releases every
+    key; disconnecting also does). Combos in one go also work: `keySequence "ctrl+k"`.
+    Only the game sees these keys, never the real keyboard. Ctrl+A/C/V/X on a focused text
+    field act on the field directly.
 - `simulate/scroll` (optional x, y to scroll at), `simulate/mouseDrag`.
 - `gui/screenshot` (pass `path` to save it), `health`, `wait`.
 - `window/raise` (optional `auto`: true/false): bring the game window in front of other
   windows without giving it focus; clicking any window puts that one in front again. Only use
   it when the user asks to see the game: never raise the window on your own while testing.
-  `auto: true` raises it once when loading finishes. Saved in `run/config/pendulum.json`
+  `auto: true` raises it once when loading finishes. Saved in `run/1.20.1-forge/config/pendulum.json`
   (`raise_window`), also in Pendulum's config screen ("Bring Game Window to Front").
 - `script/eval` (JavaScript, sandboxed: no Java access): `mc.gui.getTitle()`,
   `mc.executeCommand('/give @s minecraft:diamond_sword')`, inventory via
@@ -74,6 +97,6 @@ with real focus, so the game only grabs the mouse after the user clicks into it.
 is ever trapped anyway: click the game window once, then Alt+Tab away.
 
 ### Dev-run settings this relies on
-- `build.gradle` client run: `mixin.env.remapRefMap` so PlayerAnimator and GeckoLib mixins
-  load in dev; `--width 1280 --height 720`.
-- `run/options.txt`: `pauseOnLostFocus:false`, so the game keeps running in the background.
+- `build.forge.gradle.kts` client run: `--width 1280 --height 720`. ModDevGradle remaps the
+  PlayerAnimator and GeckoLib mixin refmaps for the dev client by itself.
+- `run/1.20.1-forge/options.txt`: `pauseOnLostFocus:false`, so the game keeps running in the background.

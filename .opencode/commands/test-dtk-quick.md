@@ -6,7 +6,7 @@ MCP tools. Read `AGENTS.md` and the "Rules" and "How to do things" sections of t
 first, and follow them.
 
 If the `pendulum` tools are missing or `health` fails, the game is not running: tell me to
-start it with `./gradlew runClient` and stop.
+start it with `./gradlew :1.20.1-forge:runClient` and stop.
 
 Run only these, in order:
 1. Setup steps 1–5. If a world is open, first use the pause menu's `Save and Quit to Title`.
