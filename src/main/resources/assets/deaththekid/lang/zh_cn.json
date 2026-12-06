@@ -1,0 +1,23 @@
+{
+  "itemGroup.deaththekid": "死神小子",
+  "item.deaththekid.shinigami_pact": "死神契约",
+  "item.deaththekid.minor_kishin_soul": "低级鬼神之魂",
+  "item.deaththekid.corrupted_kishin_soul": "堕落鬼神之魂",
+  "item.deaththekid.elite_kishin_soul": "精英鬼神之魂",
+  "item.deaththekid.boss_kishin_soul": "首领鬼神之魂",
+  "tooltip.deaththekid.soul.bonus": "最大魔力 +%s",
+  "tooltip.deaththekid.soul.usage": "右键吸收，潜行时吸收整组",
+  "message.deaththekid.soul.absorbed": "吸收了 %s 个灵魂：最大魔力 +%s（当前 %s）",
+  "message.deaththekid.soul.at_cap": "你的灵魂波长已达上限（%s）",
+  "key.categories.deaththekid": "死神小子",
+  "key.deaththekid.transform": "莉兹与帕蒂变身",
+  "key.deaththekid.meister_mode": "职人模式",
+  "key.deaththekid.registry": "死武专名册",
+  "key.deaththekid.cinematic": "电影模式",
+  "message.deaththekid.meister.on": "职人模式已开启：按 1-5 释放技能",
+  "message.deaththekid.meister.off": "职人模式已关闭",
+  "message.deaththekid.meister.no_contract": "职人模式需要死神契约",
+  "message.deaththekid.meister.not_allowed": "现在无法切换职人模式",
+  "message.deaththekid.skill.not_available": "技能 %s 尚未开放",
+  "message.deaththekid.not_available": "尚未开放"
+}

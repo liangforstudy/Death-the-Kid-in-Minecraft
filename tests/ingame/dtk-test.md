@@ -4,9 +4,12 @@ You are testing the Death the Kid mod in the running dev client through the `pen
 tools. Work through every test below, then write a report. Read `AGENTS.md` first for how the
 tools and coordinates work.
 
-Covers what the mod has today (Phase A + B): items and creative tab, the `/dtk` command,
+Covers what the mod has today (Phase A, B and C1): items and creative tab, the `/dtk` command,
 player data (mana, max mana, ranks, Sanzu lines, symmetry, Liz/Patty), mana regeneration,
-Kishin Soul drops, tiers and absorbing, and data kept across death, save/reload and dimensions.
+Kishin Soul drops, tiers and absorbing, data kept across death, save/reload and dimensions,
+the four keybinds, Meister Mode (key, camera, hotbar keys) and the four languages.
+The numeric rules are also covered by automated tests (see `AGENTS.md`); these steps check what
+needs a real client: menus, keys, camera, screen text.
 
 ## Rules
 - Do not change any code or config. Only observe, and report.
@@ -176,7 +179,49 @@ Stand on open ground. Clear items first: `/kill @e[type=item]`, and empty soul i
    checked before the 40-health elite rule, so it drops **corrupted** souls, not elite.
 3. `/time set 1000`.
 
+### T14 Keybinds in Controls
+Pause menu → `Options...` → `Controls...` → `Key Binds...`. Scroll down to the "Death the Kid"
+category. Expect exactly four entries with these keys: `Transform Liz and Patty` R,
+`Meister Mode` V, `Shibusen Registry` J, `Cinematic Mode` K, none shown in red (no conflict).
+Screenshot. Click the `V` button next to Meister Mode, press `B`: it shows `B`. Click that
+entry's `Reset` button: back to `V`. `Done` until back in the game.
+
+### T15 Meister Mode key and camera
+Keys are pressed with `simulate/pressKey`. Action-bar text: screenshot within 1 second.
+1. `/dtk reset`. Make sure the view is first person (press `F5` until your hand shows).
+2. Press `V`. Expect `Meister Mode needs a Shinigami Pact contract`; `/dtk show` →
+   `Meister off`; still first person.
+3. `/dtk contracted true`, press `V`. Expect `Meister Mode on: keys 1-5 cast skills`;
+   `/dtk show` → `Meister on`; the camera is third person from behind (you see your back).
+   Screenshot `T15-on.png`.
+4. Press `V`. Expect `Meister Mode off`; `/dtk show` → `Meister off`; first person again.
+5. Press `F5` twice (third person facing you). Press `V`: view from behind. Press `V`: facing
+   you again (the previous view comes back). Press `F5` once to get back to first person.
+6. Press `V` (on), `/kill @s`, `Respawn`. `/dtk show` → `Meister off`; first person.
+
+### T16 Hotbar keys in Meister Mode
+Read the selected hotbar slot from a screenshot (the white frame around one hotbar slot).
+1. Meister Mode off (`/dtk meister false`). Press `3`: slot 3 selected.
+2. `/dtk contracted true`, press `V` (on). Press `1`: expect `Skill 1 is not available yet`
+   and slot 3 still selected. Press `5`: `Skill 5 is not available yet`, slot 3 still selected.
+3. Press `7`: slot 7 selected (keys 6-9 keep working). Scroll the mouse wheel
+   (`simulate/scroll`) up and down: slot 7 stays selected.
+4. Press `V` (off). Press `2`: slot 2 selected. Scroll once: the selection moves.
+5. Press `R`, `J` and `K` one after another, screenshot after each: `Not available yet`.
+
+### T17 Languages
+Change the language in Pause menu → `Options...` → `Language...`, select it, `Done`, and wait
+5 seconds for the reload. Check each language below, then switch back to `English (US)`.
+| Language | Creative tab name | Minor Kishin Soul tooltip line 1 | Press `V` after `/dtk reset` |
+|---|---|---|---|
+| 日本語 (日本) | `デス・ザ・キッド` | `最大マナ +1` | `職人モードには死神の契約が必要です` |
+| Español (España) | `Death the Kid` | `+1 de maná máximo` | `El Modo Técnico necesita el contrato del Pacto Shinigami` |
+| 简体中文 (中国大陆) | `死神小子` | `最大魔力 +1` | `职人模式需要死神契约` |
+No text may show as a raw key such as `item.deaththekid...` or `message.deaththekid...`.
+Screenshot the creative tab in each language.
+
 ### T13 Errors
+Run this last, after T14-T17.
 Search `run/1.20.1-forge/logs/latest.log` for errors and exceptions mentioning `deaththekid`, and for any
 crash report in `run/1.20.1-forge/crash-reports/` newer than the test start. Copy the first lines of each.
 
