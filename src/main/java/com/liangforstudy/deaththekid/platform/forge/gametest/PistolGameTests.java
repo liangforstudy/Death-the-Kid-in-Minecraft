@@ -32,7 +32,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class PistolGameTests {
     private static final String EMPTY = "empty";
-    private static final BlockPos MOB_POS = new BlockPos(3, 1, 5);
+    private static final BlockPos MOB_POS = new BlockPos(3, 2, 5);
 
     @GameTest(template = EMPTY)
     public static void firstLoginGivesOnePactAndUsingItGivesThePistols(GameTestHelper helper) {
@@ -139,8 +139,8 @@ public final class PistolGameTests {
         Vec3 aim = towards(player, zombie, 0.8);
         Shooter.Hit tooFar = Shooter.fireAlong(helper.getLevel(), player, new Shot(Trigger.LEFT, 3, 2, 0, 0), aim);
         helper.assertTrue(tooFar.target() == null, "a 2-block shot should not reach");
-        helper.setBlock(new BlockPos(3, 1, 3), Blocks.STONE);
         helper.setBlock(new BlockPos(3, 2, 3), Blocks.STONE);
+        helper.setBlock(new BlockPos(3, 3, 3), Blocks.STONE);
         Shooter.Hit blocked = Shooter.fireAlong(helper.getLevel(), player, new Shot(Trigger.LEFT, 3, 24, 0, 0), aim);
         helper.assertTrue(blocked.target() == null && zombie.getHealth() == 20, "the wall should stop the shot");
         helper.succeed();
@@ -162,7 +162,7 @@ public final class PistolGameTests {
     /** A contracted player holding the pistols, at the north edge of the floor. */
     private static Player armed(GameTestHelper helper) {
         Player player = helper.makeMockPlayer();
-        player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(3, 1, 1))));
+        player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(3, 2, 1))));
         ShinigamiPact.sign(data(player));
         helper.assertTrue(data(player).getForm() == WeaponForm.PISTOL, "pistol form");
         player.getInventory().selected = Pistols.LIZ_SLOT;
