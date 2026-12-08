@@ -1,6 +1,7 @@
 package com.liangforstudy.deaththekid.command;
 
 import com.liangforstudy.deaththekid.DeathTheKid;
+import com.liangforstudy.deaththekid.config.ServerConfig;
 import com.liangforstudy.deaththekid.data.KidBalance;
 import com.liangforstudy.deaththekid.platform.Platform;
 import com.liangforstudy.deaththekid.data.KidData;
@@ -36,6 +37,7 @@ import java.util.stream.Collectors;
  * /dtk pistol &lt;liz|patty|both&gt; &lt;0-100&gt;
  * /dtk meister &lt;true|false&gt;  /dtk contracted &lt;true|false&gt;
  * /dtk cast &lt;1-5&gt;           /dtk cooldown &lt;skill&gt; &lt;ticks&gt;   /dtk cooldowns reset
+ * /dtk config                 (server config values that differ from the default)
  * /dtk reset
  * </pre>
  */
@@ -71,11 +73,17 @@ public final class DtkCommand {
                 .requires(source -> source.hasPermission(2))
                 .then(Commands.literal("show").executes(ctx -> show(ctx.getSource())))
                 .then(Commands.literal("mana")
-                        .then(Commands.argument("value", IntegerArgumentType.integer(0, KidBalance.MANA_HARD_CAP))
-                                .executes(ctx -> edit(ctx, d -> d.setMana(IntegerArgumentType.getInteger(ctx, "value"))))))
+                        .then(Commands.argument("value", IntegerArgumentType.integer(0))
+                                .executes(ctx -> {
+                                    int value = inRange(ctx, 0, KidBalance.manaCap());
+                                    return edit(ctx, d -> d.setMana(value));
+                                })))
                 .then(Commands.literal("maxmana")
-                        .then(Commands.argument("value", IntegerArgumentType.integer(KidBalance.BASE_MAX_MANA, KidBalance.MANA_HARD_CAP))
-                                .executes(ctx -> edit(ctx, d -> d.setMaxMana(IntegerArgumentType.getInteger(ctx, "value"))))))
+                        .then(Commands.argument("value", IntegerArgumentType.integer())
+                                .executes(ctx -> {
+                                    int value = inRange(ctx, KidBalance.baseMaxMana(), KidBalance.manaCap());
+                                    return edit(ctx, d -> d.setMaxMana(value));
+                                })))
                 .then(rank)
                 .then(Commands.literal("combo")
                         .then(Commands.argument("value", IntegerArgumentType.integer(0))
@@ -93,6 +101,7 @@ public final class DtkCommand {
                 .then(Commands.literal("contracted")
                         .then(Commands.argument("value", BoolArgumentType.bool())
                                 .executes(ctx -> edit(ctx, d -> d.setContracted(BoolArgumentType.getBool(ctx, "value"))))))
+                .then(Commands.literal("config").executes(ctx -> showConfig(ctx.getSource())))
                 .then(Commands.literal("cast")
                         .then(Commands.argument("slot", IntegerArgumentType.integer(1, Skill.values().length))
                                 .executes(DtkCommand::cast)))
@@ -112,6 +121,23 @@ public final class DtkCommand {
         change.accept(data.get());
         KidSync.sync(player, data.get());
         return show(ctx.getSource());
+    }
+
+    /** The "value" argument, checked when run: commands are built before the world's config is loaded. */
+    private static int inRange(CommandContext<CommandSourceStack> ctx, int min, int max) throws CommandSyntaxException {
+        int value = IntegerArgumentType.getInteger(ctx, "value");
+        if (value < min) throw CommandSyntaxException.BUILT_IN_EXCEPTIONS.integerTooLow().create(value, min);
+        if (value > max) throw CommandSyntaxException.BUILT_IN_EXCEPTIONS.integerTooHigh().create(value, max);
+        return value;
+    }
+
+    private static int showConfig(CommandSourceStack source) {
+        String changed = ServerConfig.SETTINGS.all().stream()
+                .filter(setting -> !setting.isDefault())
+                .map(setting -> setting.name() + " " + setting.get() + " (default " + setting.defaultValue() + ")")
+                .collect(Collectors.joining(" | "));
+        source.sendSuccess(() -> Component.literal("Config " + (changed.isEmpty() ? "all defaults" : changed)), false);
+        return 1;
     }
 
     /** Same server path as the skill key. Prints the result, then the data. */

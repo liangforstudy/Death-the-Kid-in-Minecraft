@@ -1,6 +1,7 @@
 package com.liangforstudy.deaththekid.skill;
 
-import com.liangforstudy.deaththekid.data.KidBalance;
+import com.liangforstudy.deaththekid.config.ServerConfig;
+import com.liangforstudy.deaththekid.config.Setting;
 import com.liangforstudy.deaththekid.data.KidData;
 
 import java.util.Optional;
@@ -10,17 +11,17 @@ import java.util.Optional;
  * What a skill does on the server is in {@link SkillActions}. No loader or client classes here.
  */
 public enum Skill {
-    SOUL_BURST("soul_burst", KidBalance.SKILL_SOUL_BURST_COST, KidBalance.SKILL_SOUL_BURST_COOLDOWN),
-    DEATH_SOMERSAULT("death_somersault", KidBalance.SKILL_DEATH_SOMERSAULT_COST, KidBalance.SKILL_DEATH_SOMERSAULT_COOLDOWN),
-    BEELZEBUB("beelzebub", KidBalance.SKILL_BEELZEBUB_COST, KidBalance.SKILL_BEELZEBUB_COOLDOWN),
-    DEATH_EAGLE("death_eagle", KidBalance.SKILL_DEATH_EAGLE_COST, KidBalance.SKILL_DEATH_EAGLE_COOLDOWN),
-    DEATH_CANNON("death_cannon", KidBalance.SKILL_DEATH_CANNON_COST, KidBalance.SKILL_DEATH_CANNON_COOLDOWN);
+    SOUL_BURST("soul_burst", ServerConfig.SOUL_BURST_COST, ServerConfig.SOUL_BURST_COOLDOWN),
+    DEATH_SOMERSAULT("death_somersault", ServerConfig.DEATH_SOMERSAULT_COST, ServerConfig.DEATH_SOMERSAULT_COOLDOWN),
+    BEELZEBUB("beelzebub", ServerConfig.BEELZEBUB_COST, ServerConfig.BEELZEBUB_COOLDOWN),
+    DEATH_EAGLE("death_eagle", ServerConfig.DEATH_EAGLE_COST, ServerConfig.DEATH_EAGLE_COOLDOWN),
+    DEATH_CANNON("death_cannon", ServerConfig.DEATH_CANNON_COST, ServerConfig.DEATH_CANNON_COOLDOWN);
 
     private final String id;
-    private final int manaCost;
-    private final int cooldownTicks;
+    private final Setting<Integer> manaCost;
+    private final Setting<Integer> cooldownTicks;
 
-    Skill(String id, int manaCost, int cooldownTicks) {
+    Skill(String id, Setting<Integer> manaCost, Setting<Integer> cooldownTicks) {
         this.id = id;
         this.manaCost = manaCost;
         this.cooldownTicks = cooldownTicks;
@@ -32,9 +33,9 @@ public enum Skill {
     /** The key that casts it, 1-5. */
     public int slot() { return ordinal() + 1; }
 
-    public int manaCost() { return manaCost; }
+    public int manaCost() { return manaCost.get(); }
 
-    public int cooldownTicks() { return cooldownTicks; }
+    public int cooldownTicks() { return cooldownTicks.get(); }
 
     public String nameKey() { return "skill.deaththekid." + id; }
 

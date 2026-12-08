@@ -29,6 +29,12 @@ Game logic reaches the loader through `platform.Platform`: `network()` (register
 `registry/` classes loaded by `ModRegistries.init()`), `kidData(player)`. New Forge events go in
 `ForgeCommonEvents` / `ForgeClientEvents` and call a plain class.
 
+## Balance numbers (Phase C4)
+A new number gets its default in `data/KidBalance` and a setting in `config/ServerConfig`
+(player-side visuals: `config/ClientConfig`); game logic reads the setting (`.get()`), never the
+constant. Read it when used, not in a static field: the file loads with the world. Unit tests that
+change a setting reset it afterwards.
+
 ## Textures
 Item textures are in `src/main/resources/assets/deaththekid/textures/item/` (placeholders for
 now). Before drawing or replacing any, read `docs/textures.md`: square power-of-two sizes
@@ -150,6 +156,7 @@ GUI = pixel / `guiScale` (every screenshot reports `guiScale`; it is 3 by defaul
 
 Admin: create test worlds with "Allow Cheats: ON" (the Create New World screen's
 `Game Mode` and `Allow Cheats` buttons cycle by clicking), so commands run as an operator.
+Choosing Creative already switches Allow Cheats on, so read the button before clicking it.
 Use the `/dtk` operator command to inspect and set the mod's player data.
 
 Mouse trap fix: vanilla Minecraft marks its window as focused at startup even when it opened

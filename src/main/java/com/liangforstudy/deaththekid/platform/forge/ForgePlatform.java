@@ -16,6 +16,7 @@ public final class ForgePlatform {
         ForgeRegistry registry = new ForgeRegistry();
         Platform.install(network, registry, new ForgePlayerData());
 
+        ForgeConfig.init(modBus);
         ModRegistries.init();
         registry.attach(modBus);
 

@@ -1,6 +1,6 @@
 package com.liangforstudy.deaththekid.skill;
 
-import com.liangforstudy.deaththekid.data.KidBalance;
+import com.liangforstudy.deaththekid.config.ServerConfig;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -15,16 +15,16 @@ final class SoulBurst {
 
     static void cast(Player player) {
         if (!(player.level() instanceof ServerLevel level)) return;
-        double radius = KidBalance.SOUL_BURST_RADIUS;
+        double radius = ServerConfig.SOUL_BURST_RADIUS.get();
 
         for (Mob mob : level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(radius),
                 mob -> mob instanceof Enemy && mob.isAlive() && player.distanceToSqr(mob) <= radius * radius)) {
             Vec3 motion = mob.getDeltaMovement();
             // Magic: ignores armor, so the damage is exact, and still counts as the player's kill.
-            if (!mob.hurt(level.damageSources().indirectMagic(player, player), KidBalance.SOUL_BURST_DAMAGE)) continue;
+            if (!mob.hurt(level.damageSources().indirectMagic(player, player), ServerConfig.SOUL_BURST_DAMAGE.get().floatValue())) continue;
             // hurt() adds vanilla's own knockback; replace it with the skill's.
             mob.setDeltaMovement(motion);
-            mob.knockback(KidBalance.SOUL_BURST_KNOCKBACK, player.getX() - mob.getX(), player.getZ() - mob.getZ());
+            mob.knockback(ServerConfig.SOUL_BURST_KNOCKBACK.get(), player.getX() - mob.getX(), player.getZ() - mob.getZ());
         }
 
         // Placeholder effect until the art pass (Phase K).

@@ -4,7 +4,7 @@ You are testing the Death the Kid mod in the running dev client through the `pen
 tools. Work through every test below, then write a report. Read `AGENTS.md` first for how the
 tools and coordinates work.
 
-Covers what the mod has today (Phase A, B and C1-C3): items and creative tab, the `/dtk` command,
+Covers what the mod has today (Phase A, B and C1-C4): items and creative tab, the `/dtk` command,
 player data (mana, max mana, ranks, Sanzu lines, symmetry, Liz/Patty), mana regeneration,
 Kishin Soul drops, tiers and absorbing, data kept across death, save/reload and dimensions,
 the four keybinds, Meister Mode (key, camera, hotbar keys), the skill framework
@@ -13,7 +13,7 @@ The numeric rules are also covered by automated tests (see `AGENTS.md`); these s
 needs a real client: menus, keys, camera, screen text.
 
 ## Rules
-- Do not change any code or config. Only observe, and report.
+- Do not change any code or config (except the one file T20 says). Only observe, and report.
 - Never call `window/raise`; the user is working in other windows.
 - If a test fails, record what you saw and keep going with the next test. Mark a test
   BLOCKED (with the reason) if you could not run it at all.
@@ -51,8 +51,9 @@ needs a real client: menus, keys, camera, screen text.
 2. Note the mod version (Mods screen or `run/1.20.1-forge/logs/latest.log`: `Death the Kid`) and the
    project commit (`git rev-parse --short HEAD`) for the report.
 3. Get into a fresh test world: if on the title screen, Singleplayer → Create New World →
-   name it `DTK Test` → click `Game Mode` until it says Creative → `Allow Cheats: ON` →
-   Create New World. If already in a world, tell the user in the report which world you used.
+   name it `DTK Test` → click `Game Mode` until it says Creative. Choosing Creative turns
+   Allow Cheats on by itself: check the button (`gui/enumerateWidgets` filter `Allow Cheats`) and
+   click it only if it says `OFF` → Create New World. If already in a world, tell the user in the report which world you used.
 4. Run `/gamerule doDaylightCycle false`, `/gamerule doMobSpawning false`,
    `/gamerule keepInventory true`, `/time set 1000`, `/weather clear`, `/kill @e[type=!player]`.
 5. `/dtk reset`, then `/dtk show`.
@@ -257,8 +258,19 @@ Change the language in Pause menu → `Options...` → `Language...`, select it,
 No text may show as a raw key such as `item.deaththekid...` or `message.deaththekid...`.
 Screenshot the creative tab in each language.
 
+### T20 Config file
+Checks that the game reads the real file; the values' effects are covered by automated tests.
+`<world>` is the test world's folder in `run/1.20.1-forge/saves/`.
+1. `/dtk config` → `Config all defaults`. `run/1.20.1-forge/config/deaththekid-client.toml` exists.
+2. `Save and Quit to Title`. In `<world>/serverconfig/deaththekid-server.toml` set
+   `manaRegenPerSecond = 6` and `soulDropChance = 5.0` (out of range). Open the world again.
+3. One `script/eval`: `/dtk config`, `/dtk rank D`, `/dtk mana 0`, wait 100 ticks, `/dtk show`.
+   Expect `soulDropChance 1.0` and `manaRegenPerSecond 6` in the config line, and mana 24-36.
+4. `Save and Quit to Title`, delete that file, open the world again: `/dtk config` →
+   `Config all defaults`.
+
 ### T13 Errors
-Run this last, after T14-T19.
+Run this last, after T14-T20.
 Search `run/1.20.1-forge/logs/latest.log` for errors and exceptions mentioning `deaththekid`, and for any
 crash report in `run/1.20.1-forge/crash-reports/` newer than the test start. Copy the first lines of each.
 

@@ -23,7 +23,7 @@ gains the step's tests, `/dtk` can read and set its new data, and this checklist
 - [x] **C3 - Skill framework and server-checked packets:** cast packets the server re-checks
   (Meister Mode, mana, cooldown, unlock), cooldowns in `KidData`, placeholder skills, Soul
   Burst complete, `/dtk cast` and `cooldown`.
-- [ ] **C4 - Config:** server config with every balance value (defaults from `KidBalance`),
+- [x] **C4 - Config:** server config with every balance value (defaults from `KidBalance`),
   client config for visuals and HUD.
 
 ## Gameplay (placeholder assets, tested in single player)
