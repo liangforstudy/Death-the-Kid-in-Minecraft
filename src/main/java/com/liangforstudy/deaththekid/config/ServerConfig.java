@@ -61,6 +61,33 @@ public final class ServerConfig {
     public static final Setting<Double> PISTOL_WARNING_THRESHOLD = SETTINGS.decimal("pistols", "pistolWarningThreshold",
             KidBalance.PISTOL_WARNING_THRESHOLD, 0, KidBalance.PISTOL_MAX_HEALTH, "Pistol health (percent) below which the warning starts.");
 
+    public static final Setting<Double> PATTY_DAMAGE = SETTINGS.decimal("pistols", "pattyDamage",
+            KidBalance.PATTY_DAMAGE, 0, 1000, "Damage per shot in health points.");
+    public static final Setting<Integer> PATTY_FIRE_INTERVAL = SETTINGS.integer("pistols", "pattyFireInterval",
+            KidBalance.PATTY_FIRE_INTERVAL, 1, 1200, "Ticks between shots (20 = 1 second).");
+    public static final Setting<Double> PATTY_RANGE = SETTINGS.decimal("pistols", "pattyRange",
+            KidBalance.PATTY_RANGE, 1, 128, "Range in blocks.");
+    public static final Setting<Double> PATTY_SPREAD = SETTINGS.decimal("pistols", "pattySpread",
+            KidBalance.PATTY_SPREAD, 0, 45, "Spread in degrees (0 = perfectly accurate).");
+    public static final Setting<Double> LIZ_DAMAGE = SETTINGS.decimal("pistols", "lizDamage",
+            KidBalance.LIZ_DAMAGE, 0, 1000, "Damage per shot in health points.");
+    public static final Setting<Integer> LIZ_FIRE_INTERVAL = SETTINGS.integer("pistols", "lizFireInterval",
+            KidBalance.LIZ_FIRE_INTERVAL, 1, 1200, "Ticks between shots (20 = 1 second). Also between dual shots.");
+    public static final Setting<Double> LIZ_RANGE = SETTINGS.decimal("pistols", "lizRange",
+            KidBalance.LIZ_RANGE, 1, 128, "Range in blocks. Also for dual shots.");
+    public static final Setting<Double> LIZ_SPREAD = SETTINGS.decimal("pistols", "lizSpread",
+            KidBalance.LIZ_SPREAD, 0, 45, "Spread in degrees (0 = perfectly accurate). Also for dual shots.");
+    public static final Setting<Double> DUAL_SHOT_MULTIPLIER = SETTINGS.decimal("pistols", "dualShotMultiplier",
+            KidBalance.DUAL_SHOT_MULTIPLIER, 0, 100, "Dual shot damage, as a multiple of Liz's.");
+    public static final Setting<Integer> DUAL_SHOT_WINDOW = SETTINGS.integer("pistols", "dualShotWindow",
+            KidBalance.DUAL_SHOT_WINDOW, 0, 20, "Left and right shots at most this many ticks apart make a dual shot.");
+    public static final Setting<Double> HEADSHOT_MULTIPLIER = SETTINGS.decimal("pistols", "headshotMultiplier",
+            KidBalance.HEADSHOT_MULTIPLIER, 1, 100, "Damage multiplier for headshots.");
+    public static final Setting<Double> HEADSHOT_MARGIN = SETTINGS.decimal("pistols", "headshotMargin",
+            KidBalance.HEADSHOT_MARGIN, 0, 4, "The head starts this many blocks below the eyes.");
+    public static final Setting<Double> RECOIL_SINGLE = SETTINGS.decimal("pistols", "recoil",
+            KidBalance.RECOIL_SINGLE, 0, 45, "Camera kick per shot in degrees; doubled for dual shots.");
+
     private static Setting<Integer> cost(String skill, int defaultValue) {
         return SETTINGS.integer("skills", skill + "Cost", defaultValue, 0, MANA_LIMIT, "Mana cost.");
     }

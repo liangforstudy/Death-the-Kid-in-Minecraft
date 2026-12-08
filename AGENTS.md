@@ -80,7 +80,7 @@ Run these first; the in-game test below is for what needs eyes (menus, tooltips,
 - GameTests: `./gradlew :1.20.1-forge:runGameTestServer` starts a headless server, runs every
   `@GameTest` in `src/main/java/.../platform/forge/gametest/`, and fails the task if any fails (log:
   `run/1.20.1-forge-gametest/logs/latest.log`). Template `empty` = a 7x5x7 stone floor
-  (`data/deaththekid/structures/empty.nbt`). Tests that change the time go in their own `batch`
+  (`data/deaththekid/structures/empty.nbt`); the floor is at relative y = 1, so stand things at y = 2. Tests that change the time go in their own `batch`
   with `@BeforeBatch`/`@AfterBatch`.
 - Every new rule with numbers in `docs/spec.md` gets a unit test or a GameTest in the same PR.
 

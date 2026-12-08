@@ -32,6 +32,8 @@ public final class ClientInput {
         while (ModKeys.REGISTRY.consumeClick()) notAvailableYet(player);
         while (ModKeys.CINEMATIC.consumeClick()) notAvailableYet(player);
 
+        ClientShooting.tick(mc, player);
+
         boolean meisterMode = isMeisterMode(player);
         for (int i = 0; i < MeisterMode.SKILL_SLOTS; i++) {
             int skillSlot = MeisterMode.skillSlotForHotbarKey(meisterMode, i);
@@ -46,6 +48,12 @@ public final class ClientInput {
     public static boolean shouldBlockScroll() {
         Minecraft mc = Minecraft.getInstance();
         return mc.screen == null && mc.player != null && MeisterMode.blocksHotbarScroll(isMeisterMode(mc.player));
+    }
+
+    /** True if vanilla's attack or use should be cancelled: with the pistols drawn, clicks only shoot. */
+    public static boolean shouldBlockClicks() {
+        LocalPlayer player = Minecraft.getInstance().player;
+        return player != null && ClientShooting.isAiming(player);
     }
 
     public static void onLoggingOut() {

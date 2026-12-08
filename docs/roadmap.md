@@ -27,8 +27,13 @@ gains the step's tests, `/dtk` can read and set its new data, and this checklist
   client config for visuals and HUD.
 
 ## Gameplay (placeholder assets, tested in single player)
-- [ ] **D - Liz and Patty:** Shinigami Pact, pistol and companion forms, left/right/dual shots,
-  headshots, pistol wear and blocking, Symmetrical Calibration Table.
+- [ ] **D - Liz and Patty**, in three PRs:
+  - [x] **D1 - Pact and pistols:** Shinigami Pact (first login, recipe, contract), locked pistol
+    items, left/right/dual shots, headshots, fire rates, recoil, `/dtk fire` and `/dtk pact give`.
+  - [ ] **D2 - Companions:** Liz and Patty entities, following and teleporting, switching with R,
+    automatic switches, `/dtk form`.
+  - [ ] **D3 - Blocking and the Calibration Table:** blocking, pistol wear, the table's block,
+    block entity and menu.
 - [ ] **E - Style rank and symmetry:** combo and ranks D-S, symmetry meter (shots, side hits,
   hotbar), Asymmetry Crisis.
 - [ ] **F - Meister skills:** Death Somersault, Beelzebub, Death Eagle, Death Cannon.

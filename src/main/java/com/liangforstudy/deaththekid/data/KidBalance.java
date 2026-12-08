@@ -29,6 +29,21 @@ public final class KidBalance {
     public static final float PISTOL_MAX_HEALTH = 100.0f;
     public static final double PISTOL_WARNING_THRESHOLD = 30.0;
 
+    // Shooting (docs/spec.md, Phase D). Intervals in ticks, ranges in blocks, spread and recoil in degrees.
+    public static final double PATTY_DAMAGE = 3.0;
+    public static final int PATTY_FIRE_INTERVAL = 4;
+    public static final double PATTY_RANGE = 24.0;
+    public static final double PATTY_SPREAD = 3.0;
+    public static final double LIZ_DAMAGE = 4.0;
+    public static final int LIZ_FIRE_INTERVAL = 8;
+    public static final double LIZ_RANGE = 48.0;
+    public static final double LIZ_SPREAD = 0.5;
+    public static final double DUAL_SHOT_MULTIPLIER = 2.0;
+    public static final int DUAL_SHOT_WINDOW = 3;
+    public static final double HEADSHOT_MULTIPLIER = 1.5;
+    public static final double HEADSHOT_MARGIN = 0.25;
+    public static final double RECOIL_SINGLE = 1.5;
+
     // Meister skills (docs/spec.md, Phase C3). Cooldowns in ticks.
     public static final int SKILL_SOUL_BURST_COST = 0;
     public static final int SKILL_SOUL_BURST_COOLDOWN = 20;

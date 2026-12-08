@@ -304,6 +304,24 @@ symmetrical).
 - A pistol at 0 % health cannot fire. Shots hitting a block stop there.
 - Holding the pistols cancels vanilla attack and use, so clicks never break blocks.
 
+As built (D1), in `weapon/`:
+- **Where the pistols are:** Liz is locked to hotbar slot 5 (the centre, so she never counts as
+  asymmetric in Phase E) and Patty to the off hand. Clicks shoot only while slot 5 is selected;
+  with another slot selected, tools, blocks and food work as usual. Turning Meister Mode on selects
+  slot 5. Items that were in the way move to the inventory. `Pistols.keepInPlace` restores this
+  every tick, and a pistol can never become a dropped item.
+- **Holding a button** keeps firing at the pistol's rate.
+- **Dual shot timing:** the first shot fires at once, without waiting for the window. If the other
+  trigger follows within the window, the second shot deals the rest of the 8.0 (5 after Patty,
+  4 after Liz) and kicks once more, so nothing is delayed and the total is the same.
+- **Damage type** `deaththekid:soul_bullet` ignores armor, so the damage is exact, and each shot
+  ignores the half second of immunity a hurt mob has. Shots skip the player's own pets.
+- A pact still works for a player who is contracted but has no pistols (`/dtk contracted true`).
+- Sounds are vanilla placeholders under their final names (`sounds.json`). The inverted grip
+  pose comes with the player animations in Phase K.
+- `/dtk fire` prints `Fire <trigger>: refused`, `miss` or `hit <entity> <damage>[ headshot]`.
+  `/dtk form` is D2.
+
 **Wear.** Each shot does not wear the pistols (proposed). **Blocking/parrying** wears them
 evenly: `wearPistolsSymmetrically(blockedDamage * PISTOL_WEAR_PER_DAMAGE)` (2 % per point of
 damage blocked, split half and half). How the player blocks (decided in section 9):

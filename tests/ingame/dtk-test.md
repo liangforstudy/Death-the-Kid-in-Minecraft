@@ -4,7 +4,7 @@ You are testing the Death the Kid mod in the running dev client through the `pen
 tools. Work through every test below, then write a report. Read `AGENTS.md` first for how the
 tools and coordinates work.
 
-Covers what the mod has today (Phase A, B and C1-C4): items and creative tab, the `/dtk` command,
+Covers what the mod has today (Phase A, B and C1-C4, D1): items and creative tab, the `/dtk` command,
 player data (mana, max mana, ranks, Sanzu lines, symmetry, Liz/Patty), mana regeneration,
 Kishin Soul drops, tiers and absorbing, data kept across death, save/reload and dimensions,
 the four keybinds, Meister Mode (key, camera, hotbar keys), the skill framework
@@ -26,11 +26,11 @@ needs a real client: menus, keys, camera, screen text.
 - **Run a command:** `script/eval` with `mc.executeCommand('/dtk show')`. It runs as the player.
 - **Read command output:** chat lines are written to `run/1.20.1-forge/logs/latest.log` as
   `[System] [CHAT] <text>`. After a command, wait 1 second and read the last few `[CHAT]` lines
-  of that file. `/dtk show` prints three lines:
+  of that file. `/dtk show` prints four lines:
   `Mana <m>/<max> | Souls <n> | Sanzu <l>/3 | Rank <r> (combo <c>) | Symmetry <s>` and
   `Liz <h>% | Patty <h>% | Meister <on|off> | Contracted <yes|no>` and
   `Cooldowns soul_burst <t> | death_somersault <t> | beelzebub <t> | death_eagle <t> | death_cannon <t>`
-  (ticks left, 20 per second).
+  (ticks left, 20 per second), then `Form <pistol|companion|none> | Pact given <yes|no>`.
   Command errors show as a red chat line ("Incorrect argument", "Unknown or incomplete").
 - **Action-bar messages** (soul absorbed, cap reached) are not in the log: take a screenshot
   within 1 second of the action and read the text above the hotbar.
@@ -72,7 +72,7 @@ Corrupted Kishin Soul, Elite Kishin Soul, Boss Kishin Soul. Screenshot.
 `gui/hover` over each and record the tooltip text:
 | Item | Expected tooltip |
 |---|---|
-| Shinigami Pact | name only (placeholder item), epic rarity (magenta name) |
+| Shinigami Pact | `Right-click to sign the contract with Liz and Patty`; epic rarity (magenta name) |
 | Minor Kishin Soul | `+1 Max Mana`, `Right-click to absorb, sneak to absorb the stack` |
 | Corrupted Kishin Soul | `+3 Max Mana`, usage line; uncommon (yellow name) |
 | Elite Kishin Soul | `+10 Max Mana`, usage line; rare (aqua name); enchantment glint |
@@ -83,7 +83,8 @@ Close the inventory.
 ### T03 Starting values
 After `/dtk reset`: `/dtk show` should read
 `Mana 100/100 | Souls 0 | Sanzu 0/3 | Rank D (combo 0) | Symmetry 0` and
-`Liz 100% | Patty 100% | Meister off | Contracted no` and all five cooldowns 0.
+`Liz 100% | Patty 100% | Meister off | Contracted no` and all five cooldowns 0,
+then `Form none | Pact given no`.
 
 ### T04 Mana regeneration
 Tool calls take a few seconds each, so don't rely on the wait being exactly 10 s. Measure the
@@ -269,8 +270,36 @@ Checks that the game reads the real file; the values' effects are covered by aut
 4. `Save and Quit to Title`, delete that file, open the world again: `/dtk config` →
    `Config all defaults`.
 
+### T21 Pact and pistols
+Damage, fire rates, dual-shot rules, locking and the recipe are covered by automated tests.
+1. In the fresh world, before any `/dtk reset`: `/clear @s deaththekid:shinigami_pact 0` →
+   `Found 1 matching item(s)` (given on first login). If Setup already reset, still 1.
+2. One `script/eval`: `/gamemode survival`, `/clear @s`, `mc.inv.selectHotbar(5)`, put 1 pact in
+   hand with `/item replace entity @s weapon.mainhand` (it goes into the selected slot). Then use it
+   with a real right-click, `simulate/click` x 213, y 120, `button` `right` (`mc.player.use()` from
+   a script does not use items), wait 10 ticks, `/dtk show`. Expect `Contracted yes`, `Form pistol`. Screenshot: Liz (red grip) in
+   slot 5 and the right hand, Patty (blue grip) in the off hand, no checkerboard textures.
+3. Locked: press `Q`, then `F`, wait 10 ticks; then open the inventory (`E`), click Liz's slot and
+   then an empty slot, close it. Afterwards Liz is in slot 5, Patty in the off hand, nothing else
+   moved (read the slots with one eval; no pistol on the ground).
+4. Clicks: face a block at arm's length, left-click once and right-click once
+   (`simulate/click` at x 213, y 120, `left` then `right`; `mc.player.attack()` and `use()` from
+   a script do not fire), about 1 second apart. The
+   pitch goes up 1.5 degrees per shot, the block is neither broken nor used, and tracer particles
+   show (one screenshot). Then `mc.inv.selectHotbar(1)`: clicks act normally again.
+5. Aim and hit: one eval: `/time set 18000`, `/kill @e[type=!player]`,
+   `/execute at @s rotated ~ 0 run summon zombie ^ ^ ^6 {NoAI:1b}`,
+   `/execute at @s anchored eyes facing entity @e[type=zombie,limit=1] eyes run tp @s ~ ~ ~ ~ ~`
+   (aims from your eyes; `tp ... facing` alone aims from your feet and shoots over the zombie's
+   head; pitch should be about -1), wait 20 ticks, select slot 5,
+   `/dtk fire right`, wait 10 ticks, then a real right-click, wait 10 ticks,
+   `/data get entity @e[type=zombie,limit=1] Health`. Expect `Fire right: hit minecraft:zombie 6.0
+   headshot`, and after the click less health than the 14.0 left by the command.
+6. Meister Mode: select slot 2, press `V`: slot 5 is selected. Press `V`, then `/time set 1000`,
+   `/gamemode creative`, `/dtk reset`: both pistols disappear.
+
 ### T13 Errors
-Run this last, after T14-T20.
+Run this last, after T14-T21.
 Search `run/1.20.1-forge/logs/latest.log` for errors and exceptions mentioning `deaththekid`, and for any
 crash report in `run/1.20.1-forge/crash-reports/` newer than the test start. Copy the first lines of each.
 
