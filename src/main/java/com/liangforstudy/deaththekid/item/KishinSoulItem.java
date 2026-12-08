@@ -51,7 +51,7 @@ public class KishinSoulItem extends Item {
 
         if (data.isAtManaCap()) {
             player.displayClientMessage(Component.translatable("message.deaththekid.soul.at_cap",
-                    KidBalance.MANA_HARD_CAP), true);
+                    KidBalance.manaCap()), true);
             return InteractionResultHolder.fail(stack);
         }
 

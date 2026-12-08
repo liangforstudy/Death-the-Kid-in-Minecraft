@@ -1,5 +1,6 @@
 package com.liangforstudy.deaththekid.server;
 
+import com.liangforstudy.deaththekid.config.ServerConfig;
 import com.liangforstudy.deaththekid.data.KidBalance;
 import com.liangforstudy.deaththekid.data.SoulTier;
 import com.liangforstudy.deaththekid.registry.ModItems;
@@ -48,7 +49,7 @@ public final class SoulDrops {
         if (type.is(ModTags.LOADER_BOSSES) || type.is(ModTags.BOSS_SOUL_MOBS)) return SoulTier.BOSS;
         if (type.is(ModTags.ELITE_SOUL_MOBS)) return SoulTier.ELITE;
         if (type.is(ModTags.CORRUPTED_SOUL_MOBS)) return SoulTier.CORRUPTED;
-        if (entity.getMaxHealth() >= KidBalance.ELITE_HEALTH_THRESHOLD) return SoulTier.ELITE;
+        if (entity.getMaxHealth() >= ServerConfig.ELITE_HEALTH_THRESHOLD.get()) return SoulTier.ELITE;
         return SoulTier.MINOR;
     }
 

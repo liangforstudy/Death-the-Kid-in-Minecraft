@@ -1,19 +1,22 @@
 package com.liangforstudy.deaththekid.data;
 
+import com.liangforstudy.deaththekid.config.ServerConfig;
+import com.liangforstudy.deaththekid.config.Setting;
+
 /** Kishin Soul tiers and how much permanent max mana each one grants. */
 public enum SoulTier {
-    MINOR(1),
-    CORRUPTED(3),
-    ELITE(10),
-    BOSS(50);
+    MINOR(ServerConfig.MINOR_SOUL_BONUS),
+    CORRUPTED(ServerConfig.CORRUPTED_SOUL_BONUS),
+    ELITE(ServerConfig.ELITE_SOUL_BONUS),
+    BOSS(ServerConfig.BOSS_SOUL_BONUS);
 
-    private final int maxManaBonus;
+    private final Setting<Integer> maxManaBonus;
 
-    SoulTier(int maxManaBonus) {
+    SoulTier(Setting<Integer> maxManaBonus) {
         this.maxManaBonus = maxManaBonus;
     }
 
     public int maxManaBonus() {
-        return maxManaBonus;
+        return maxManaBonus.get();
     }
 }

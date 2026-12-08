@@ -1,5 +1,6 @@
 package com.liangforstudy.deaththekid.data;
 
+import com.liangforstudy.deaththekid.config.ServerConfig;
 import com.liangforstudy.deaththekid.skill.Skill;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
@@ -10,8 +11,8 @@ import net.minecraft.util.Mth;
  */
 public class KidData {
     // Soul Wavelength
-    private float mana = KidBalance.BASE_MAX_MANA;
-    private int maxMana = KidBalance.BASE_MAX_MANA;
+    private float mana = KidBalance.baseMaxMana();
+    private int maxMana = KidBalance.baseMaxMana();
     private int soulsAbsorbed;
 
     // Progression
@@ -67,7 +68,7 @@ public class KidData {
     public int getMaxMana() { return maxMana; }
 
     public void setMaxMana(int value) {
-        int clamped = Mth.clamp(value, KidBalance.BASE_MAX_MANA, KidBalance.MANA_HARD_CAP);
+        int clamped = Mth.clamp(value, KidBalance.baseMaxMana(), KidBalance.manaCap());
         if (clamped != maxMana) {
             maxMana = clamped;
             mana = Math.min(mana, maxMana);
@@ -82,7 +83,7 @@ public class KidData {
         return maxMana - before;
     }
 
-    public boolean isAtManaCap() { return maxMana >= KidBalance.MANA_HARD_CAP; }
+    public boolean isAtManaCap() { return maxMana >= KidBalance.manaCap(); }
 
     /** Result of absorbing souls: how many were used up and how much max mana they added. */
     public record Absorbed(int souls, int maxManaGained) {}
@@ -203,9 +204,9 @@ public class KidData {
         setPattyHealth(pattyHealth - totalWear / 2f);
     }
 
-    public boolean isLizLow() { return lizHealth < KidBalance.PISTOL_WARNING_THRESHOLD; }
+    public boolean isLizLow() { return lizHealth < ServerConfig.PISTOL_WARNING_THRESHOLD.get(); }
 
-    public boolean isPattyLow() { return pattyHealth < KidBalance.PISTOL_WARNING_THRESHOLD; }
+    public boolean isPattyLow() { return pattyHealth < ServerConfig.PISTOL_WARNING_THRESHOLD.get(); }
 
     // ---- Missions and clues ----
 
@@ -334,8 +335,8 @@ public class KidData {
 
     public void load(CompoundTag tag) {
         maxMana = tag.contains("MaxMana")
-                ? Mth.clamp(tag.getInt("MaxMana"), KidBalance.BASE_MAX_MANA, KidBalance.MANA_HARD_CAP)
-                : KidBalance.BASE_MAX_MANA;
+                ? Mth.clamp(tag.getInt("MaxMana"), KidBalance.baseMaxMana(), KidBalance.manaCap())
+                : KidBalance.baseMaxMana();
         mana = tag.contains("Mana") ? Mth.clamp(tag.getFloat("Mana"), 0, maxMana) : maxMana;
         soulsAbsorbed = tag.getInt("SoulsAbsorbed");
         sanzuLines = Mth.clamp(tag.getInt("SanzuLines"), 0, KidBalance.MAX_SANZU_LINES);

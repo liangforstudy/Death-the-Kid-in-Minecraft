@@ -257,6 +257,13 @@ Acceptance:
 - Setting `manaRegenPerSecond = 6` makes rank D regenerate 6 mana/s.
 - A fresh world with no config file behaves exactly as the in-game test expects.
 
+As built (C4): `config/ServerConfig` and `config/ClientConfig` list the settings (no loader code);
+`platform/forge/ForgeConfig` turns them into files and reads them on load and whenever a file
+changes. The server config covers every number that is built so far, and each later phase adds
+its own there. The client options exist now (plus `hudVisible`) but do nothing until their phase
+(G, J, K). Fixed on purpose: 3 Sanzu lines, 100 % pistol health, 5 skills. A hard cap below the
+base max mana counts as the base. `/dtk config` lists the server values that differ from the default.
+
 ### Phase D - Liz and Patty [planned]
 
 **Shinigami Pact.** Every player receives one Shinigami Pact on their first login (the
