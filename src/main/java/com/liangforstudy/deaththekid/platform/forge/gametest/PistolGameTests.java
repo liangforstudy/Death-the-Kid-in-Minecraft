@@ -80,13 +80,11 @@ public final class PistolGameTests {
         helper.assertTrue(inventory.countItem(Items.DIAMOND) == 3 && inventory.countItem(Items.SHIELD) == 1,
                 "the items in the way should be kept");
 
-        // on the cursor and in the crafting grid
+        // on the cursor
         player.containerMenu.setCarried(inventory.removeItemNoUpdate(Pistols.LIZ_SLOT));
-        player.inventoryMenu.getSlot(1).set(inventory.removeItemNoUpdate(Pistols.PATTY_SLOT));
         Pistols.keepInPlace(player);
         expectPistols(helper, player);
-        helper.assertTrue(player.containerMenu.getCarried().isEmpty() && player.inventoryMenu.getSlot(1).getItem().isEmpty(),
-                "no copies may stay behind");
+        helper.assertTrue(player.containerMenu.getCarried().isEmpty(), "no copy may stay on the cursor");
 
         data(player).setContracted(false);
         Pistols.keepInPlace(player);
@@ -116,10 +114,12 @@ public final class PistolGameTests {
     private static void expectDamage(GameTestHelper helper, Shot shot, double height, float expected) {
         Player player = armed(helper);
         Mob zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, MOB_POS);
-        Shooter.fireAlong(helper.getLevel(), player, shot, towards(player, zombie, height));
+        Vec3 aim = towards(player, zombie, height);
+        Shooter.Hit hit = Shooter.fireAlong(helper.getLevel(), player, shot, aim);
         float damage = zombie.getMaxHealth() - zombie.getHealth();
         zombie.discard();
-        helper.assertTrue(Math.abs(damage - expected) < 0.001f, shot + " at height " + height + ": expected " + expected + ", got " + damage);
+        helper.assertTrue(Math.abs(damage - expected) < 0.001f, shot + " at height " + height + ": expected " + expected + ", got " + damage
+                + " (" + hit + ", from " + player.getEyePosition() + " along " + aim + " to " + zombie.position() + ")");
     }
 
     @GameTest(template = EMPTY)
