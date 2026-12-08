@@ -146,8 +146,10 @@ subtitle of the vanilla sound the mod plays, not a bug.)
 ### T10 Changing dimension
 1. `/execute in minecraft:the_nether run tp @s 0 120 0`, wait 3 seconds, `/dtk show` →
    same values as before.
-2. `/execute in minecraft:overworld run spreadplayers 0 0 0 1 false @s` (lands on the surface;
-   a fixed height can put you inside a hill), `/dtk show` → same again.
+2. `/execute in minecraft:overworld run tp @s 0 200 0`, then
+   `/spreadplayers 0 0 0 1 false @s` (lands on the surface; `spreadplayers` alone never changes
+   dimension). Check `/data get entity @s Dimension` → `minecraft:overworld`, then
+   `/dtk show` → same again.
 3. `/dtk reset`.
 
 ### T11 Soul drops (day)
