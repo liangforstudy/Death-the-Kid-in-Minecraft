@@ -122,6 +122,19 @@ public final class PistolGameTests {
                 + " (" + hit + ", from " + player.getEyePosition() + " along " + aim + " to " + zombie.position() + ")");
     }
 
+    /** The whole server path, aimed by the player's own rotation like the clicks and /dtk fire. */
+    @GameTest(template = EMPTY)
+    public static void aimingAtTheEyesWithTheLookDirectionHits(GameTestHelper helper) {
+        Player player = armed(helper);
+        Mob zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, MOB_POS);
+        player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, zombie.getEyePosition());
+        java.util.Optional<Shooter.Hit> hit = Shooter.pull(player, Trigger.RIGHT);
+        helper.assertTrue(hit.isPresent() && hit.get().target() == zombie,
+                "expected a hit, got " + hit + " (eye " + player.getEyePosition() + ", look " + player.getLookAngle() + ")");
+        helper.assertTrue(zombie.getHealth() == 14, "Liz headshot: expected 14 health, got " + zombie.getHealth());
+        helper.succeed();
+    }
+
     @GameTest(template = EMPTY)
     public static void quickShotsAllCount(GameTestHelper helper) {
         Player player = armed(helper);

@@ -274,20 +274,24 @@ Checks that the game reads the real file; the values' effects are covered by aut
 Damage, fire rates, dual-shot rules, locking and the recipe are covered by automated tests.
 1. In the fresh world, before any `/dtk reset`: `/clear @s deaththekid:shinigami_pact 0` →
    `Found 1 matching item(s)` (given on first login). If Setup already reset, still 1.
-2. One `script/eval`: `/gamemode survival`, `/clear @s`, put 1 pact in hand with `/item replace`,
-   `mc.inv.selectHotbar(1)` first, `mc.player.use()`, wait 10 ticks, `mc.inv.selectHotbar(5)`,
-   wait 10 ticks, `/dtk show`. Expect `Contracted yes`, `Form pistol`. Screenshot: Liz (red grip) in
+2. One `script/eval`: `/gamemode survival`, `/clear @s`, `mc.inv.selectHotbar(5)`, put 1 pact in
+   hand with `/item replace entity @s weapon.mainhand` (it goes into the selected slot). Then use it
+   with a real right-click, `simulate/click` x 213, y 120, `button` `right` (`mc.player.use()` from
+   a script does not use items), wait 10 ticks, `/dtk show`. Expect `Contracted yes`, `Form pistol`. Screenshot: Liz (red grip) in
    slot 5 and the right hand, Patty (blue grip) in the off hand, no checkerboard textures.
 3. Locked: press `Q`, then `F`, wait 10 ticks; then open the inventory (`E`), click Liz's slot and
    then an empty slot, close it. Afterwards Liz is in slot 5, Patty in the off hand, nothing else
    moved (read the slots with one eval; no pistol on the ground).
 4. Clicks: face a block at arm's length, left-click once and right-click once
-   (`mc.player.attack()` / `mc.player.use()`, or `simulate` clicks), about 1 second apart. The
+   (`simulate/click` at x 213, y 120, `left` then `right`; `mc.player.attack()` and `use()` from
+   a script do not fire), about 1 second apart. The
    pitch goes up 1.5 degrees per shot, the block is neither broken nor used, and tracer particles
    show (one screenshot). Then `mc.inv.selectHotbar(1)`: clicks act normally again.
 5. Aim and hit: one eval: `/time set 18000`, `/kill @e[type=!player]`,
    `/execute at @s rotated ~ 0 run summon zombie ^ ^ ^6 {NoAI:1b}`,
-   `/execute at @s run tp @s ~ ~ ~ facing entity @e[type=zombie,limit=1] eyes`, select slot 5,
+   `/execute at @s anchored eyes facing entity @e[type=zombie,limit=1] eyes run tp @s ~ ~ ~ ~ ~`
+   (aims from your eyes; `tp ... facing` alone aims from your feet and shoots over the zombie's
+   head; pitch should be about -1), wait 20 ticks, select slot 5,
    `/dtk fire right`, wait 10 ticks, then a real right-click, wait 10 ticks,
    `/data get entity @e[type=zombie,limit=1] Health`. Expect `Fire right: hit minecraft:zombie 6.0
    headshot`, and after the click less health than the 14.0 left by the command.
