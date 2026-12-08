@@ -97,7 +97,7 @@ class PistolRulesTest {
         RandomSource random = RandomSource.create(8);
         for (Vec3 look : new Vec3[]{new Vec3(0, 0, 1), new Vec3(0, 1, 0), new Vec3(1, 1, -1).normalize()}) {
             for (int i = 0; i < 500; i++) {
-                Vec3 dir = Shooter.spread(look, 3, random);
+                Vec3 dir = PistolRules.spread(look, 3, random);
                 assertEquals(1, dir.length(), 1e-6);
                 assertTrue(dir.dot(look) >= Math.cos(Math.toRadians(3)) - 1e-9);
             }

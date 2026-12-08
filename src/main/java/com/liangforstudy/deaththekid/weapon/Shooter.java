@@ -12,7 +12,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
@@ -54,7 +53,7 @@ public final class Shooter {
         KidData data = maybe.get();
         return PistolRules.pull(trigger, data.getLizHealth() > 0, data.getPattyHealth() > 0,
                         data.gun(), level.getServer().getTickCount())
-                .map(shot -> fireAlong(level, player, shot, spread(player.getLookAngle(), shot.spread(), player.getRandom())));
+                .map(shot -> fireAlong(level, player, shot, PistolRules.spread(player.getLookAngle(), shot.spread(), player.getRandom())));
     }
 
     /** Traces one shot from the player's eyes and damages what it hits first. */
@@ -110,17 +109,6 @@ public final class Shooter {
         }).get();
         level.playSound(null, from.x, from.y, from.z, sound, SoundSource.PLAYERS, 1, 1);
         if (hit.headshot()) level.playSound(null, from.x, from.y, from.z, ModSounds.HEADSHOT_BELL.get(), SoundSource.PLAYERS, 1, 1);
-    }
-
-    /** A random direction at most {@code degrees} away from {@code look}. */
-    static Vec3 spread(Vec3 look, double degrees, RandomSource random) {
-        double angle = Math.toRadians(degrees) * Math.sqrt(random.nextDouble());
-        double turn = random.nextDouble() * Math.PI * 2;
-        Vec3 side = look.cross(Math.abs(look.y) < 0.9 ? new Vec3(0, 1, 0) : new Vec3(1, 0, 0)).normalize();
-        Vec3 up = side.cross(look);
-        return look.scale(Math.cos(angle))
-                .add(side.scale(Math.sin(angle) * Math.cos(turn)))
-                .add(up.scale(Math.sin(angle) * Math.sin(turn)));
     }
 
     private Shooter() {}

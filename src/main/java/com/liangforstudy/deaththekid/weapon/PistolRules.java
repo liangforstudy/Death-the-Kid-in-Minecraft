@@ -1,6 +1,8 @@
 package com.liangforstudy.deaththekid.weapon;
 
 import com.liangforstudy.deaththekid.config.ServerConfig;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.Optional;
 
@@ -55,6 +57,17 @@ public final class PistolRules {
 
     private static double damage(Trigger single) {
         return (single == Trigger.LEFT ? ServerConfig.PATTY_DAMAGE : ServerConfig.LIZ_DAMAGE).get();
+    }
+
+    /** A random direction at most {@code degrees} away from {@code look}. */
+    static Vec3 spread(Vec3 look, double degrees, RandomSource random) {
+        double angle = Math.toRadians(degrees) * Math.sqrt(random.nextDouble());
+        double turn = random.nextDouble() * Math.PI * 2;
+        Vec3 side = look.cross(Math.abs(look.y) < 0.9 ? new Vec3(0, 1, 0) : new Vec3(1, 0, 0)).normalize();
+        Vec3 up = side.cross(look);
+        return look.scale(Math.cos(angle))
+                .add(side.scale(Math.sin(angle) * Math.cos(turn)))
+                .add(up.scale(Math.sin(angle) * Math.sin(turn)));
     }
 
     private PistolRules() {}
