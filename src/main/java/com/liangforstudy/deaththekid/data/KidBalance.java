@@ -19,6 +19,24 @@ public final class KidBalance {
     public static final float PISTOL_MAX_HEALTH = 100.0f;
     public static final float PISTOL_WARNING_THRESHOLD = 30.0f;
 
+    // Meister skills (docs/spec.md, Phase C3). Cooldowns in ticks.
+    public static final int SKILL_SOUL_BURST_COST = 0;
+    public static final int SKILL_SOUL_BURST_COOLDOWN = 20;
+    public static final int SKILL_DEATH_SOMERSAULT_COST = 55;
+    public static final int SKILL_DEATH_SOMERSAULT_COOLDOWN = 80;
+    public static final int SKILL_BEELZEBUB_COST = 70;
+    public static final int SKILL_BEELZEBUB_COOLDOWN = 200;
+    public static final int SKILL_DEATH_EAGLE_COST = 180;
+    public static final int SKILL_DEATH_EAGLE_COOLDOWN = 160;
+    public static final int SKILL_DEATH_CANNON_COST = 320;
+    public static final int SKILL_DEATH_CANNON_COOLDOWN = 600;
+    /** Upper limit for a stored cooldown (one hour), for commands and broken saves. */
+    public static final int SKILL_COOLDOWN_LIMIT = 72000;
+
+    public static final double SOUL_BURST_RADIUS = 3.0;
+    public static final float SOUL_BURST_DAMAGE = 4.0f;
+    public static final double SOUL_BURST_KNOCKBACK = 0.6;
+
     public static final int MAX_SANZU_LINES = 3;
     public static final int MISSION_COUNT = 4;
 

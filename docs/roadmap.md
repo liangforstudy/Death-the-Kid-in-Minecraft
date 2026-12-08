@@ -20,7 +20,7 @@ gains the step's tests, `/dtk` can read and set its new data, and this checklist
 - [x] **C2 - Platform wrappers:** networking, registration, player data access and event glue
   behind `platform/` interfaces, Forge implementation in `platform/forge/`; game logic without
   loader imports. Done before C3 so every new packet is written once against the wrapper.
-- [ ] **C3 - Skill framework and server-checked packets:** cast packets the server re-checks
+- [x] **C3 - Skill framework and server-checked packets:** cast packets the server re-checks
   (Meister Mode, mana, cooldown, unlock), cooldowns in `KidData`, placeholder skills, Soul
   Burst complete, `/dtk cast` and `cooldown`.
 - [ ] **C4 - Config:** server config with every balance value (defaults from `KidBalance`),

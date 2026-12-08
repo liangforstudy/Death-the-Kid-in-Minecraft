@@ -4,10 +4,11 @@ You are testing the Death the Kid mod in the running dev client through the `pen
 tools. Work through every test below, then write a report. Read `AGENTS.md` first for how the
 tools and coordinates work.
 
-Covers what the mod has today (Phase A, B and C1): items and creative tab, the `/dtk` command,
+Covers what the mod has today (Phase A, B and C1-C3): items and creative tab, the `/dtk` command,
 player data (mana, max mana, ranks, Sanzu lines, symmetry, Liz/Patty), mana regeneration,
 Kishin Soul drops, tiers and absorbing, data kept across death, save/reload and dimensions,
-the four keybinds, Meister Mode (key, camera, hotbar keys) and the four languages.
+the four keybinds, Meister Mode (key, camera, hotbar keys), the skill framework
+with Soul Burst, and the four languages.
 The numeric rules are also covered by automated tests (see `AGENTS.md`); these steps check what
 needs a real client: menus, keys, camera, screen text.
 
@@ -25,9 +26,11 @@ needs a real client: menus, keys, camera, screen text.
 - **Run a command:** `script/eval` with `mc.executeCommand('/dtk show')`. It runs as the player.
 - **Read command output:** chat lines are written to `run/1.20.1-forge/logs/latest.log` as
   `[System] [CHAT] <text>`. After a command, wait 1 second and read the last few `[CHAT]` lines
-  of that file. `/dtk show` prints two lines:
+  of that file. `/dtk show` prints three lines:
   `Mana <m>/<max> | Souls <n> | Sanzu <l>/3 | Rank <r> (combo <c>) | Symmetry <s>` and
-  `Liz <h>% | Patty <h>% | Meister <on|off> | Contracted <yes|no>`.
+  `Liz <h>% | Patty <h>% | Meister <on|off> | Contracted <yes|no>` and
+  `Cooldowns soul_burst <t> | death_somersault <t> | beelzebub <t> | death_eagle <t> | death_cannon <t>`
+  (ticks left, 20 per second).
   Command errors show as a red chat line ("Incorrect argument", "Unknown or incomplete").
 - **Action-bar messages** (soul absorbed, cap reached) are not in the log: take a screenshot
   within 1 second of the action and read the text above the hotbar.
@@ -79,7 +82,7 @@ Close the inventory.
 ### T03 Starting values
 After `/dtk reset`: `/dtk show` should read
 `Mana 100/100 | Souls 0 | Sanzu 0/3 | Rank D (combo 0) | Symmetry 0` and
-`Liz 100% | Patty 100% | Meister off | Contracted no`.
+`Liz 100% | Patty 100% | Meister off | Contracted no` and all five cooldowns 0.
 
 ### T04 Mana regeneration
 Tool calls take a few seconds each, so don't rely on the wait being exactly 10 s. Measure the
@@ -204,12 +207,43 @@ Keys are pressed with `simulate/pressKey`. Action-bar text: screenshot within 1 
 ### T16 Hotbar keys in Meister Mode
 Read the selected hotbar slot from a screenshot (the white frame around one hotbar slot).
 1. Meister Mode off (`/dtk meister false`). Press `3`: slot 3 selected.
-2. `/dtk contracted true`, press `V` (on). Press `1`: expect `Skill 1 is not available yet`
-   and slot 3 still selected. Press `5`: `Skill 5 is not available yet`, slot 3 still selected.
+2. `/dtk contracted true`, press `V` (on). Press `1`: Soul Burst
+   (soul particles around you), slot 3 still selected. Press `5`: `Not enough mana for Death Cannon`,
+   slot 3 still selected.
 3. Press `7`: slot 7 selected (keys 6-9 keep working). Scroll the mouse wheel
    (`simulate/scroll`) up and down: slot 7 stays selected.
 4. Press `V` (off). Press `2`: slot 2 selected. Scroll once: the selection moves.
 5. Press `R`, `J` and `K` one after another, screenshot after each: `Not available yet`.
+
+### T18 Skill checks and cooldowns
+`/dtk cast` prints `Cast <skill>: <result>` and then the `/dtk show` lines; read those, not a later
+`/dtk show` (mana regenerates and cooldowns run). Where commands must follow each other quickly, put
+them in one `script/eval`.
+1. `/dtk reset`, `/dtk cast 2` → `Cast death_somersault: not_in_meister_mode`; mana 100, cooldown 0.
+2. `/dtk contracted true`, `/dtk meister true`. In one eval `/dtk mana 50`, `/dtk cast 2` →
+   `not_enough_mana`, mana about 50 (up to 53), `death_somersault 0`.
+3. In one eval `/dtk mana 100`, `/dtk cast 2`, `/dtk cast 2` → first `success`, mana 45,
+   `death_somersault 80`; second `on_cooldown`, mana still about 45.
+4. Wait 5 seconds, `/dtk show` → `death_somersault 0`.
+5. Keys: `/dtk mana 100`, press `2`. Screenshot: `Skill Death Somersault (placeholder)`. Press `2`
+   again at once: `Death Somersault is on cooldown`.
+6. `/dtk maxmana 1000`, then for slots 3, 4, 5: `/dtk mana 1000` + `/dtk cast <slot>` in one eval →
+   mana 930, 820, 680; cooldowns `beelzebub 200`, `death_eagle 160`, `death_cannon 600`.
+7. `/dtk cooldowns reset` → all 0. `/dtk cooldown death_cannon 6000`, `/kill @s`, `Respawn`,
+   `/dtk show` → `death_cannon` a little under 6000 (kept on death). Save and quit, reload the
+   world, `/dtk show` → still above 0 and not higher than before.
+8. `/dtk cast 6` → rejected. `/dtk reset` → all cooldowns 0.
+
+### T19 Soul Burst
+1. `/dtk reset`, `/dtk contracted true`, `/dtk meister true`, stand on flat ground, then
+   `/kill @e[type=!player]`.
+2. In one eval summon `zombie ~2 ~ ~ {NoAI:1b,Tags:["near"]}`, the same at `~-2 ~ ~` and
+   `~ ~ ~2`, `zombie ~5 ~ ~ {NoAI:1b,Tags:["far"]}` and `cow ~ ~ ~-2 {NoAI:1b}`.
+3. Press `1`; screenshot the particles. Check health with
+   `/execute as @e[type=!player] run data get entity @s Health`: the three near zombies `16.0f`,
+   the far zombie `20.0f`, the cow `10.0f`. `/dtk show`: mana unchanged (cost 0).
+4. Knockback: `/kill @e[type=!player]`, `/time set 18000`, summon a zombie with AI at `~2 ~ ~`,
+   press `1`: it is pushed away. `/time set 1000`, `/kill @e[type=!player]`, `/dtk reset`.
 
 ### T17 Languages
 Change the language in Pause menu → `Options...` → `Language...`, select it, `Done`, and wait
@@ -223,7 +257,7 @@ No text may show as a raw key such as `item.deaththekid...` or `message.deaththe
 Screenshot the creative tab in each language.
 
 ### T13 Errors
-Run this last, after T14-T17.
+Run this last, after T14-T19.
 Search `run/1.20.1-forge/logs/latest.log` for errors and exceptions mentioning `deaththekid`, and for any
 crash report in `run/1.20.1-forge/crash-reports/` newer than the test start. Copy the first lines of each.
 

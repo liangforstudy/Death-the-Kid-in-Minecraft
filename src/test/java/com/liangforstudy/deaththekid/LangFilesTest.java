@@ -4,6 +4,8 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.liangforstudy.deaththekid.data.MeisterMode;
 import com.liangforstudy.deaththekid.input.KeybindDefaults;
+import com.liangforstudy.deaththekid.skill.CastResult;
+import com.liangforstudy.deaththekid.skill.Skill;
 import org.junit.jupiter.api.Test;
 
 import java.io.InputStream;
@@ -67,7 +69,11 @@ class LangFilesTest {
         assertTrue(english.has(KeybindDefaults.CATEGORY));
         for (var key : KeybindDefaults.ALL) assertTrue(english.has(key.translationKey()), key.translationKey());
         for (var result : MeisterMode.Result.values()) assertTrue(english.has(result.messageKey()), result.messageKey());
-        assertTrue(english.has("message.deaththekid.skill.not_available"));
+        for (var skill : Skill.values()) assertTrue(english.has(skill.nameKey()), skill.nameKey());
+        for (var result : CastResult.values()) {
+            if (result != CastResult.SUCCESS) assertTrue(english.has(result.messageKey()), result.messageKey());
+        }
+        assertTrue(english.has("message.deaththekid.skill.placeholder"));
         assertTrue(english.has("message.deaththekid.not_available"));
     }
 

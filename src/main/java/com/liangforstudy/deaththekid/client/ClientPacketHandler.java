@@ -18,5 +18,11 @@ public final class ClientPacketHandler {
         });
     }
 
+    public static void handleSkillCooldowns(int[] ticks) {
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (player == null) return;
+        Platform.kidData(player).ifPresent(data -> data.loadCooldowns(ticks));
+    }
+
     private ClientPacketHandler() {}
 }

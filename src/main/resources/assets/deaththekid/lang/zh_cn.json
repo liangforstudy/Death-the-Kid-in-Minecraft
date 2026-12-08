@@ -18,6 +18,16 @@
   "message.deaththekid.meister.off": "职人模式已关闭",
   "message.deaththekid.meister.no_contract": "职人模式需要死神契约",
   "message.deaththekid.meister.not_allowed": "现在无法切换职人模式",
-  "message.deaththekid.skill.not_available": "技能 %s 尚未开放",
+  "skill.deaththekid.soul_burst": "灵魂爆发",
+  "skill.deaththekid.death_somersault": "死神空翻",
+  "skill.deaththekid.beelzebub": "别西卜",
+  "skill.deaththekid.death_eagle": "死神之鹰",
+  "skill.deaththekid.death_cannon": "死神大炮",
+  "message.deaththekid.skill.placeholder": "技能 %s（占位）",
+  "message.deaththekid.skill.not_allowed": "现在无法使用%s",
+  "message.deaththekid.skill.not_in_meister_mode": "%s需要职人模式",
+  "message.deaththekid.skill.locked": "%s尚未解锁",
+  "message.deaththekid.skill.on_cooldown": "%s正在冷却",
+  "message.deaththekid.skill.not_enough_mana": "魔力不足：%s",
   "message.deaththekid.not_available": "尚未开放"
 }
