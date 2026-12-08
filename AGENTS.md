@@ -83,6 +83,22 @@ Run these first; the in-game test below is for what needs eyes (menus, tooltips,
 `/test-dtk` command (opencode and Claude Code). Reports go to `tests/ingame/reports/`
 (gitignored). Update the test whenever a phase adds or changes features.
 
+### Writing the in-game test for a new phase (from C4 on)
+In-game runs are slow: every agent tool call costs ~10-15 s, so a 100-call test takes an hour.
+When a phase adds tests, keep the in-game part short:
+- **Rules go in automated tests, not in-game steps.** Numbers, limits, costs, cooldowns, drop
+  chances, death/save behaviour: a unit test or GameTest (headless, seconds, in CI). Don't
+  repeat them in `dtk-test.md`; at most one smoke step that the client shows the result.
+- **In-game steps cover only what needs a real client:** keys, camera, menus, HUD, tooltips,
+  particles, sounds, textures, languages, client/server sync.
+- **One `script/eval` per test where possible.** Put the commands, waits and key presses of a
+  test in one script (`mc.executeCommand(...)`, `mc.waitTick(n)`), then read the results from
+  `latest.log` once. Never one tool call per command. Timings measured inside one script are
+  exact; across tool calls they are not.
+- **Screenshots only for visual checks**, not for text that is already in the log.
+- Add a `/test-dtk-<phase>` command that runs only the new tests plus a short regression set,
+  and aim for under 30 tool calls.
+
 ### Coordinates
 Clicks, hover, drag and scroll take **GUI coordinates**, the same numbers
 `gui/enumerateWidgets` reports. Screenshots are in window pixels with a pixel grid:
