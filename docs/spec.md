@@ -222,6 +222,15 @@ Until a skill's phase, casting it succeeds, spends its mana, starts its cooldown
 
 **Soul Burst** (built in C3): an instant burst around the player, radius `SOUL_BURST_RADIUS`
 (3 blocks), damage `SOUL_BURST_DAMAGE` (4), knockback 0.6, hits hostile mobs only (proposed).
+The damage is magic credited to the player: it ignores armor, so it is exactly 4 (witches resist
+magic), and kills drop souls. Distance is measured between the feet; walls don't block it.
+
+As built (C3): `skill/Skill` is the table, `SkillRules` the checks (no loader or client code),
+`SkillCaster` the server path shared by the key and `/dtk cast`, `SkillActions` what each skill
+does. No skill has an unlock requirement yet (`Skill.isUnlocked`). `SkillCooldownsPacket` is sent
+when a cooldown is set; the client counts down by itself. The Beelzebub placeholder starts its
+cooldown on cast, as there is no board yet. `/dtk cast` prints `Cast <skill>: <result>` (`success`,
+`not_allowed`, `not_in_meister_mode`, `locked`, `on_cooldown`, `not_enough_mana`) before the data.
 
 `/dtk` additions: `cooldown <skill> <ticks>`, `cooldowns reset`, `cast <slot>` (runs the same
 server path as the key, for tests). `/dtk show` adds a third line:

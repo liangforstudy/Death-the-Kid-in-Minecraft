@@ -17,5 +17,11 @@ public final class KidSync {
         data.clearDirty();
     }
 
+    /** Sends only the skill cooldowns. */
+    public static void syncCooldowns(ServerPlayer player, KidData data) {
+        Platform.network().sendToPlayer(player, new SkillCooldownsPacket(data.cooldownTicks()));
+        data.clearCooldownsDirty();
+    }
+
     private KidSync() {}
 }

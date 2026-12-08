@@ -13,13 +13,15 @@ public final class PlayerDataHooks {
         KidSync.sync(player);
     }
 
-    /** End of each server player tick: mana regen once per second, then a sync if anything changed. */
+    /** End of each server player tick: cooldowns, mana regen once per second, then a sync if anything changed. */
     public static void onServerTick(ServerPlayer player) {
         Platform.kidData(player).ifPresent(data -> {
+            data.tickCooldowns();
             if (player.tickCount % 20 == 0 && player.isAlive()) {
                 data.addMana(KidBalance.manaRegenPerSecond(data.getRank()));
             }
             if (data.isDirty()) KidSync.sync(player, data);
+            else if (data.areCooldownsDirty()) KidSync.syncCooldowns(player, data);
         });
     }
 

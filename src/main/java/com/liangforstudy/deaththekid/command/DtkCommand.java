@@ -6,6 +6,9 @@ import com.liangforstudy.deaththekid.platform.Platform;
 import com.liangforstudy.deaththekid.data.KidData;
 import com.liangforstudy.deaththekid.data.StyleRank;
 import com.liangforstudy.deaththekid.network.KidSync;
+import com.liangforstudy.deaththekid.skill.CastResult;
+import com.liangforstudy.deaththekid.skill.Skill;
+import com.liangforstudy.deaththekid.skill.SkillCaster;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -17,8 +20,10 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
+import java.util.Arrays;
 import java.util.Optional;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
 
 /**
  * /dtk debug command for testing (operators only). Edits the running player's KidData.
@@ -30,6 +35,7 @@ import java.util.function.Consumer;
  * /dtk lines &lt;0-3&gt;           /dtk symmetry &lt;-100..100&gt;
  * /dtk pistol &lt;liz|patty|both&gt; &lt;0-100&gt;
  * /dtk meister &lt;true|false&gt;  /dtk contracted &lt;true|false&gt;
+ * /dtk cast &lt;1-5&gt;           /dtk cooldown &lt;skill&gt; &lt;ticks&gt;   /dtk cooldowns reset
  * /dtk reset
  * </pre>
  */
@@ -52,6 +58,13 @@ public final class DtkCommand {
                                     if (!which.equals("liz")) d.setPattyHealth(value);
                                 });
                             })));
+        }
+
+        LiteralArgumentBuilder<CommandSourceStack> cooldown = Commands.literal("cooldown");
+        for (Skill skill : Skill.values()) {
+            cooldown.then(Commands.literal(skill.id())
+                    .then(Commands.argument("ticks", IntegerArgumentType.integer(0, KidBalance.SKILL_COOLDOWN_LIMIT))
+                            .executes(ctx -> edit(ctx, d -> d.setCooldown(skill, IntegerArgumentType.getInteger(ctx, "ticks"))))));
         }
 
         dispatcher.register(Commands.literal("dtk")
@@ -80,6 +93,12 @@ public final class DtkCommand {
                 .then(Commands.literal("contracted")
                         .then(Commands.argument("value", BoolArgumentType.bool())
                                 .executes(ctx -> edit(ctx, d -> d.setContracted(BoolArgumentType.getBool(ctx, "value"))))))
+                .then(Commands.literal("cast")
+                        .then(Commands.argument("slot", IntegerArgumentType.integer(1, Skill.values().length))
+                                .executes(DtkCommand::cast)))
+                .then(cooldown)
+                .then(Commands.literal("cooldowns")
+                        .then(Commands.literal("reset").executes(ctx -> edit(ctx, KidData::resetCooldowns))))
                 .then(Commands.literal("reset").executes(ctx -> edit(ctx, d -> d.load(new KidData().save())))));
     }
 
@@ -95,6 +114,16 @@ public final class DtkCommand {
         return show(ctx.getSource());
     }
 
+    /** Same server path as the skill key. Prints the result, then the data. */
+    private static int cast(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        ServerPlayer player = ctx.getSource().getPlayerOrException();
+        Skill skill = Skill.bySlot(IntegerArgumentType.getInteger(ctx, "slot")).orElseThrow();
+        CastResult result = SkillCaster.cast(player, skill);
+        ctx.getSource().sendSuccess(() -> Component.literal("Cast " + skill.id() + ": " + result.id()), false);
+        show(ctx.getSource());
+        return result == CastResult.SUCCESS ? 1 : 0;
+    }
+
     private static int show(CommandSourceStack source) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
         Optional<KidData> maybe = Platform.kidData(player);
@@ -103,12 +132,15 @@ public final class DtkCommand {
             return 0;
         }
         KidData d = maybe.get();
+        String cooldowns = Arrays.stream(Skill.values())
+                .map(skill -> skill.id() + " " + d.getCooldown(skill))
+                .collect(Collectors.joining(" | ", "Cooldowns ", ""));
         String text = String.format(
                 "Mana %.0f/%d | Souls %d | Sanzu %d/%d | Rank %s (combo %d) | Symmetry %.0f\n"
-                        + "Liz %.0f%% | Patty %.0f%% | Meister %s | Contracted %s",
+                        + "Liz %.0f%% | Patty %.0f%% | Meister %s | Contracted %s\n%s",
                 d.getMana(), d.getMaxMana(), d.getSoulsAbsorbed(), d.getSanzuLines(), KidBalance.MAX_SANZU_LINES,
                 d.getRank(), d.getCombo(), d.getSymmetry(),
-                d.getLizHealth(), d.getPattyHealth(), d.isMeisterMode() ? "on" : "off", d.isContracted() ? "yes" : "no");
+                d.getLizHealth(), d.getPattyHealth(), d.isMeisterMode() ? "on" : "off", d.isContracted() ? "yes" : "no", cooldowns);
         source.sendSuccess(() -> Component.literal(text), false);
         return 1;
     }

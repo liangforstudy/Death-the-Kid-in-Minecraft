@@ -18,6 +18,16 @@
   "message.deaththekid.meister.off": "Meister Mode off",
   "message.deaththekid.meister.no_contract": "Meister Mode needs a Shinigami Pact contract",
   "message.deaththekid.meister.not_allowed": "You can't change Meister Mode right now",
-  "message.deaththekid.skill.not_available": "Skill %s is not available yet",
+  "skill.deaththekid.soul_burst": "Soul Burst",
+  "skill.deaththekid.death_somersault": "Death Somersault",
+  "skill.deaththekid.beelzebub": "Beelzebub",
+  "skill.deaththekid.death_eagle": "Death Eagle",
+  "skill.deaththekid.death_cannon": "Death Cannon",
+  "message.deaththekid.skill.placeholder": "Skill %s (placeholder)",
+  "message.deaththekid.skill.not_allowed": "You can't cast %s right now",
+  "message.deaththekid.skill.not_in_meister_mode": "%s needs Meister Mode",
+  "message.deaththekid.skill.locked": "%s is locked",
+  "message.deaththekid.skill.on_cooldown": "%s is on cooldown",
+  "message.deaththekid.skill.not_enough_mana": "Not enough mana for %s",
   "message.deaththekid.not_available": "Not available yet"
 }

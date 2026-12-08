@@ -18,6 +18,16 @@
   "message.deaththekid.meister.off": "Modo Técnico desactivado",
   "message.deaththekid.meister.no_contract": "El Modo Técnico necesita el contrato del Pacto Shinigami",
   "message.deaththekid.meister.not_allowed": "Ahora no puedes cambiar el Modo Técnico",
-  "message.deaththekid.skill.not_available": "La habilidad %s aún no está disponible",
+  "skill.deaththekid.soul_burst": "Estallido del Alma",
+  "skill.deaththekid.death_somersault": "Voltereta Mortal",
+  "skill.deaththekid.beelzebub": "Belcebú",
+  "skill.deaththekid.death_eagle": "Águila Mortal",
+  "skill.deaththekid.death_cannon": "Cañón de la Muerte",
+  "message.deaththekid.skill.placeholder": "Habilidad %s (provisional)",
+  "message.deaththekid.skill.not_allowed": "Ahora no puedes lanzar %s",
+  "message.deaththekid.skill.not_in_meister_mode": "%s necesita el Modo Técnico",
+  "message.deaththekid.skill.locked": "%s está bloqueada",
+  "message.deaththekid.skill.on_cooldown": "%s está en recarga",
+  "message.deaththekid.skill.not_enough_mana": "No hay suficiente maná para %s",
   "message.deaththekid.not_available": "Aún no disponible"
 }

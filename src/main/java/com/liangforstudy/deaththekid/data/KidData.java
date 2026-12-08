@@ -1,5 +1,6 @@
 package com.liangforstudy.deaththekid.data;
 
+import com.liangforstudy.deaththekid.skill.Skill;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 
@@ -34,7 +35,13 @@ public class KidData {
     private int missionsCompleted; // bitmask
     private int cluesFound; // bitmask
 
+    // Meister skills: ticks left, by Skill ordinal
+    private final int[] cooldowns = new int[Skill.values().length];
+    /** Server tick of the last accepted cast packet. Not saved. */
+    private int lastCastTick = -1;
+
     private boolean dirty = true;
+    private boolean cooldownsDirty;
 
     // ---- Mana ----
 
@@ -242,13 +249,63 @@ public class KidData {
         }
     }
 
+    // ---- Skill cooldowns ----
+
+    /** Ticks until the skill can be cast again; 0 = ready. */
+    public int getCooldown(Skill skill) { return cooldowns[skill.ordinal()]; }
+
+    public void setCooldown(Skill skill, int ticks) {
+        int clamped = Mth.clamp(ticks, 0, KidBalance.SKILL_COOLDOWN_LIMIT);
+        if (clamped != cooldowns[skill.ordinal()]) {
+            cooldowns[skill.ordinal()] = clamped;
+            cooldownsDirty = true;
+        }
+    }
+
+    public void resetCooldowns() {
+        for (Skill skill : Skill.values()) setCooldown(skill, 0);
+    }
+
+    /** One tick passes. Runs on both sides, so it never needs a sync. */
+    public void tickCooldowns() {
+        for (int i = 0; i < cooldowns.length; i++) {
+            if (cooldowns[i] > 0) cooldowns[i]--;
+        }
+    }
+
+    /** Ticks left per skill in slot order, for the sync packet. */
+    public int[] cooldownTicks() { return cooldowns.clone(); }
+
+    /** Takes over the server's values (client side). */
+    public void loadCooldowns(int[] ticks) {
+        for (int i = 0; i < cooldowns.length; i++) {
+            cooldowns[i] = i < ticks.length ? Mth.clamp(ticks[i], 0, KidBalance.SKILL_COOLDOWN_LIMIT) : 0;
+        }
+    }
+
+    /** True for the first cast packet in a server tick, false for any more in the same tick. */
+    public boolean claimCastTick(int serverTick) {
+        if (serverTick == lastCastTick) return false;
+        lastCastTick = serverTick;
+        return true;
+    }
+
     // ---- Sync bookkeeping ----
 
     public boolean isDirty() { return dirty; }
 
     public void markDirty() { dirty = true; }
 
-    public void clearDirty() { dirty = false; }
+    /** The full data was synced, cooldowns included. */
+    public void clearDirty() {
+        dirty = false;
+        cooldownsDirty = false;
+    }
+
+    /** A cooldown was set since the last sync. */
+    public boolean areCooldownsDirty() { return cooldownsDirty; }
+
+    public void clearCooldownsDirty() { cooldownsDirty = false; }
 
     // ---- Persistence ----
 
@@ -269,6 +326,9 @@ public class KidData {
         tag.putInt("MissionsAccepted", missionsAccepted);
         tag.putInt("MissionsCompleted", missionsCompleted);
         tag.putInt("CluesFound", cluesFound);
+        CompoundTag cooldownTag = new CompoundTag();
+        for (Skill skill : Skill.values()) cooldownTag.putInt(skill.id(), getCooldown(skill));
+        tag.put("Cooldowns", cooldownTag);
         return tag;
     }
 
@@ -293,12 +353,16 @@ public class KidData {
         missionsAccepted = tag.getInt("MissionsAccepted");
         missionsCompleted = tag.getInt("MissionsCompleted");
         cluesFound = tag.getInt("CluesFound");
+        CompoundTag cooldownTag = tag.getCompound("Cooldowns");
+        for (Skill skill : Skill.values()) {
+            cooldowns[skill.ordinal()] = Mth.clamp(cooldownTag.getInt(skill.id()), 0, KidBalance.SKILL_COOLDOWN_LIMIT);
+        }
         markDirty();
     }
 
     /**
      * Copies data onto the new player entity after death or returning from the End.
-     * Permanent progress always carries over. After a death, combat state resets and
+     * Permanent progress and skill cooldowns always carry over. After a death, combat state resets and
      * mana refills.
      */
     public void copyFrom(KidData other, boolean wasDeath) {

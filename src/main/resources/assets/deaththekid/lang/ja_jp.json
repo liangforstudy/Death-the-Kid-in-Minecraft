@@ -18,6 +18,16 @@
   "message.deaththekid.meister.off": "職人モード オフ",
   "message.deaththekid.meister.no_contract": "職人モードには死神の契約が必要です",
   "message.deaththekid.meister.not_allowed": "今は職人モードを切り替えられません",
-  "message.deaththekid.skill.not_available": "スキル%sはまだ使えません",
+  "skill.deaththekid.soul_burst": "ソウルバースト",
+  "skill.deaththekid.death_somersault": "デスサマーソルト",
+  "skill.deaththekid.beelzebub": "ベルゼブブ",
+  "skill.deaththekid.death_eagle": "デスイーグル",
+  "skill.deaththekid.death_cannon": "デスキャノン",
+  "message.deaththekid.skill.placeholder": "スキル %s（仮）",
+  "message.deaththekid.skill.not_allowed": "今は%sを使えません",
+  "message.deaththekid.skill.not_in_meister_mode": "%sには職人モードが必要です",
+  "message.deaththekid.skill.locked": "%sは未解放です",
+  "message.deaththekid.skill.on_cooldown": "%sはクールダウン中です",
+  "message.deaththekid.skill.not_enough_mana": "マナが足りません：%s",
   "message.deaththekid.not_available": "まだ使えません"
 }

@@ -2,6 +2,7 @@ package com.liangforstudy.deaththekid.client;
 
 import com.liangforstudy.deaththekid.data.KidData;
 import com.liangforstudy.deaththekid.data.MeisterMode;
+import com.liangforstudy.deaththekid.network.CastSkillPacket;
 import com.liangforstudy.deaththekid.network.ToggleMeisterModePacket;
 import com.liangforstudy.deaththekid.platform.Platform;
 import net.minecraft.client.Minecraft;
@@ -20,6 +21,9 @@ public final class ClientInput {
         LocalPlayer player = mc.player;
         if (player == null) return;
 
+        // Count down locally between syncs; a paused single-player world stands still.
+        if (!mc.isPaused()) Platform.kidData(player).ifPresent(KidData::tickCooldowns);
+
         while (ModKeys.MEISTER_MODE.consumeClick()) {
             Platform.network().sendToServer(new ToggleMeisterModePacket());
         }
@@ -32,10 +36,9 @@ public final class ClientInput {
         for (int i = 0; i < MeisterMode.SKILL_SLOTS; i++) {
             int skillSlot = MeisterMode.skillSlotForHotbarKey(meisterMode, i);
             if (skillSlot == 0) continue;
-            while (mc.options.keyHotbarSlots[i].consumeClick()) {
-                // Casting arrives with the skill framework (Phase C3).
-                player.displayClientMessage(Component.translatable("message.deaththekid.skill.not_available", skillSlot), true);
-            }
+            boolean pressed = false;
+            while (mc.options.keyHotbarSlots[i].consumeClick()) pressed = true;
+            if (pressed) Platform.network().sendToServer(new CastSkillPacket(skillSlot));
         }
     }
 
