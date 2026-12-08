@@ -51,8 +51,9 @@ needs a real client: menus, keys, camera, screen text.
 2. Note the mod version (Mods screen or `run/1.20.1-forge/logs/latest.log`: `Death the Kid`) and the
    project commit (`git rev-parse --short HEAD`) for the report.
 3. Get into a fresh test world: if on the title screen, Singleplayer → Create New World →
-   name it `DTK Test` → click `Game Mode` until it says Creative → `Allow Cheats: ON` →
-   Create New World. If already in a world, tell the user in the report which world you used.
+   name it `DTK Test` → click `Game Mode` until it says Creative. Choosing Creative turns
+   Allow Cheats on by itself: check the button (`gui/enumerateWidgets` filter `Allow Cheats`) and
+   click it only if it says `OFF` → Create New World. If already in a world, tell the user in the report which world you used.
 4. Run `/gamerule doDaylightCycle false`, `/gamerule doMobSpawning false`,
    `/gamerule keepInventory true`, `/time set 1000`, `/weather clear`, `/kill @e[type=!player]`.
 5. `/dtk reset`, then `/dtk show`.

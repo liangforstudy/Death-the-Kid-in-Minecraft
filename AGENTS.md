@@ -156,6 +156,7 @@ GUI = pixel / `guiScale` (every screenshot reports `guiScale`; it is 3 by defaul
 
 Admin: create test worlds with "Allow Cheats: ON" (the Create New World screen's
 `Game Mode` and `Allow Cheats` buttons cycle by clicking), so commands run as an operator.
+Choosing Creative already switches Allow Cheats on, so read the button before clicking it.
 Use the `/dtk` operator command to inspect and set the mod's player data.
 
 Mouse trap fix: vanilla Minecraft marks its window as focused at startup even when it opened
