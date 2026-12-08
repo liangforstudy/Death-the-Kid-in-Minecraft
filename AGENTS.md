@@ -22,6 +22,13 @@ The build uses Stonecutter 0.7, laid out like our Pendulum fork. `src/` is share
 - Always name the target in task paths (`:1.20.1-forge:runClient`): a bare `runClient` would
   start every target.
 
+## Loader code (Phase C2)
+Only `platform/forge/` and `DeathTheKid.java` may import `net.minecraftforge.*` (CI checks).
+Game logic reaches the loader through `platform.Platform`: `network()` (register packets in
+`network/ModPackets`, bump `PROTOCOL_VERSION` when packets change), `registry()` (only from
+`registry/` classes loaded by `ModRegistries.init()`), `kidData(player)`. New Forge events go in
+`ForgeCommonEvents` / `ForgeClientEvents` and call a plain class.
+
 ## Textures
 Item textures are in `src/main/resources/assets/deaththekid/textures/item/` (placeholders for
 now). Before drawing or replacing any, read `docs/textures.md`: square power-of-two sizes
@@ -65,7 +72,7 @@ Run these first; the in-game test below is for what needs eyes (menus, tooltips,
   for rules that don't need a world: `KidBalance` numbers, `KidData` limits, absorbing, saving,
   death. Minecraft classes like `CompoundTag` are available.
 - GameTests: `./gradlew :1.20.1-forge:runGameTestServer` starts a headless server, runs every
-  `@GameTest` in `src/main/java/.../gametest/`, and fails the task if any fails (log:
+  `@GameTest` in `src/main/java/.../platform/forge/gametest/`, and fails the task if any fails (log:
   `run/1.20.1-forge-gametest/logs/latest.log`). Template `empty` = a 7x5x7 stone floor
   (`data/deaththekid/structures/empty.nbt`). Tests that change the time go in their own `batch`
   with `@BeforeBatch`/`@AfterBatch`.

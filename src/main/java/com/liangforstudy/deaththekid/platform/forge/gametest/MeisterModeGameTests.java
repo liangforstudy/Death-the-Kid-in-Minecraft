@@ -1,7 +1,7 @@
-package com.liangforstudy.deaththekid.gametest;
+package com.liangforstudy.deaththekid.platform.forge.gametest;
 
 import com.liangforstudy.deaththekid.DeathTheKid;
-import com.liangforstudy.deaththekid.data.KidCapabilities;
+import com.liangforstudy.deaththekid.platform.Platform;
 import com.liangforstudy.deaththekid.data.KidData;
 import com.liangforstudy.deaththekid.data.MeisterMode;
 import com.liangforstudy.deaththekid.server.MeisterModeHandler;
@@ -72,7 +72,7 @@ public final class MeisterModeGameTests {
     }
 
     private static KidData data(Player player) {
-        return KidCapabilities.get(player).orElseThrow(() -> new GameTestAssertException("player has no KidData capability"));
+        return Platform.kidData(player).orElseThrow(() -> new GameTestAssertException("player has no KidData capability"));
     }
 
     private MeisterModeGameTests() {}

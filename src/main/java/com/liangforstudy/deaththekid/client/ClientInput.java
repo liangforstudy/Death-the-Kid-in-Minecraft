@@ -1,38 +1,27 @@
 package com.liangforstudy.deaththekid.client;
 
-import com.liangforstudy.deaththekid.DeathTheKid;
-import com.liangforstudy.deaththekid.data.KidCapabilities;
 import com.liangforstudy.deaththekid.data.KidData;
 import com.liangforstudy.deaththekid.data.MeisterMode;
-import com.liangforstudy.deaththekid.network.ModNetwork;
 import com.liangforstudy.deaththekid.network.ToggleMeisterModePacket;
+import com.liangforstudy.deaththekid.platform.Platform;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.minecraftforge.client.event.InputEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /**
- * Key handling (docs/spec.md, Phase C1). Runs at the start of the client tick, before vanilla
- * handles its own keys, so in Meister Mode the hotbar keys 1-5 are taken for skills and never
- * change the selected slot.
+ * Key handling (docs/spec.md, Phase C1). {@link #onClientTickStart} runs at the start of the
+ * client tick, before vanilla handles its own keys, so in Meister Mode the hotbar keys 1-5 are
+ * taken for skills and never change the selected slot. The loader's client hooks call these.
  */
-@Mod.EventBusSubscriber(modid = DeathTheKid.MOD_ID, value = Dist.CLIENT)
-public final class ClientInputEvents {
+public final class ClientInput {
 
-    @SubscribeEvent
-    public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.START) return;
+    public static void onClientTickStart() {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (player == null) return;
 
         while (ModKeys.MEISTER_MODE.consumeClick()) {
-            ModNetwork.sendToServer(new ToggleMeisterModePacket());
+            Platform.network().sendToServer(new ToggleMeisterModePacket());
         }
         // Liz and Patty (Phase D), the Registry (Phase G) and Cinematic Mode (Phase J) come later.
         while (ModKeys.TRANSFORM.consumeClick()) notAvailableYet(player);
@@ -50,26 +39,23 @@ public final class ClientInputEvents {
         }
     }
 
-    @SubscribeEvent
-    public static void onMouseScroll(InputEvent.MouseScrollingEvent event) {
+    /** True if a mouse-wheel scroll should be cancelled (it would change the hotbar slot in Meister Mode). */
+    public static boolean shouldBlockScroll() {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.screen == null && mc.player != null && MeisterMode.blocksHotbarScroll(isMeisterMode(mc.player))) {
-            event.setCanceled(true);
-        }
+        return mc.screen == null && mc.player != null && MeisterMode.blocksHotbarScroll(isMeisterMode(mc.player));
     }
 
-    @SubscribeEvent
-    public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+    public static void onLoggingOut() {
         MeisterCamera.reset();
     }
 
     private static boolean isMeisterMode(LocalPlayer player) {
-        return KidCapabilities.get(player).map(KidData::isMeisterMode).orElse(false);
+        return Platform.kidData(player).map(KidData::isMeisterMode).orElse(false);
     }
 
     private static void notAvailableYet(LocalPlayer player) {
         player.displayClientMessage(Component.translatable("message.deaththekid.not_available"), true);
     }
 
-    private ClientInputEvents() {}
+    private ClientInput() {}
 }

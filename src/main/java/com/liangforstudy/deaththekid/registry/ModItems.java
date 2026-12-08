@@ -1,30 +1,39 @@
 package com.liangforstudy.deaththekid.registry;
 
-import com.liangforstudy.deaththekid.DeathTheKid;
 import com.liangforstudy.deaththekid.data.SoulTier;
 import com.liangforstudy.deaththekid.item.KishinSoulItem;
+import com.liangforstudy.deaththekid.platform.Platform;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.function.Supplier;
 
 public final class ModItems {
-    public static final DeferredRegister<Item> ITEMS =
-            DeferredRegister.create(ForgeRegistries.ITEMS, DeathTheKid.MOD_ID);
+    private static final List<Supplier<? extends Item>> ALL = new ArrayList<>();
+    /** Every item of the mod in registration order (the creative tab lists them like this). */
+    public static final List<Supplier<? extends Item>> ENTRIES = Collections.unmodifiableList(ALL);
 
     // Placeholder: becomes DeathContractItem (grants Liz and Patty) in Phase D.
-    public static final RegistryObject<Item> SHINIGAMI_PACT = ITEMS.register("shinigami_pact",
+    public static final Supplier<Item> SHINIGAMI_PACT = register("shinigami_pact",
             () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
-    public static final RegistryObject<KishinSoulItem> MINOR_KISHIN_SOUL = ITEMS.register("minor_kishin_soul",
+    public static final Supplier<KishinSoulItem> MINOR_KISHIN_SOUL = register("minor_kishin_soul",
             () -> new KishinSoulItem(SoulTier.MINOR, new Item.Properties()));
-    public static final RegistryObject<KishinSoulItem> CORRUPTED_KISHIN_SOUL = ITEMS.register("corrupted_kishin_soul",
+    public static final Supplier<KishinSoulItem> CORRUPTED_KISHIN_SOUL = register("corrupted_kishin_soul",
             () -> new KishinSoulItem(SoulTier.CORRUPTED, new Item.Properties().rarity(Rarity.UNCOMMON)));
-    public static final RegistryObject<KishinSoulItem> ELITE_KISHIN_SOUL = ITEMS.register("elite_kishin_soul",
+    public static final Supplier<KishinSoulItem> ELITE_KISHIN_SOUL = register("elite_kishin_soul",
             () -> new KishinSoulItem(SoulTier.ELITE, new Item.Properties().rarity(Rarity.RARE)));
-    public static final RegistryObject<KishinSoulItem> BOSS_KISHIN_SOUL = ITEMS.register("boss_kishin_soul",
+    public static final Supplier<KishinSoulItem> BOSS_KISHIN_SOUL = register("boss_kishin_soul",
             () -> new KishinSoulItem(SoulTier.BOSS, new Item.Properties().rarity(Rarity.EPIC)));
+
+    private static <I extends Item> Supplier<I> register(String name, Supplier<I> factory) {
+        Supplier<I> item = Platform.registry().item(name, factory);
+        ALL.add(item);
+        return item;
+    }
 
     public static Item soulFor(SoulTier tier) {
         return switch (tier) {
@@ -34,6 +43,9 @@ public final class ModItems {
             case BOSS -> BOSS_KISHIN_SOUL.get();
         };
     }
+
+    /** Loads the class, which registers everything above. */
+    static void init() {}
 
     private ModItems() {}
 }

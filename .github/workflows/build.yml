@@ -23,6 +23,13 @@ jobs:
             echo "::notice::No gradlew found yet - skipping build until the Forge MDK is committed."
           fi
 
+      # docs/spec.md, Phase C2: loader classes only in platform/<loader>/ and the @Mod entry point.
+      - name: Check loader imports stay in platform/
+        run: |
+          bad=$(grep -rlE "import net\.minecraftforge\.|import net\.neoforged\.|import net\.fabricmc\." src/main/java src/test/java \
+            | grep -v "/platform/forge/" | grep -v "/DeathTheKid.java$" || true)
+          if [ -n "$bad" ]; then echo "::error::Loader imports outside platform/: $bad"; exit 1; fi
+
       # Gradle 9 runs on 17+; each target's toolchain picks its own Java (17 for 1.20.1).
       - name: Set up JDK 17
         if: steps.check.outputs.gradle == 'true'
