@@ -29,5 +29,19 @@
   "message.deaththekid.skill.locked": "%sは未解放です",
   "message.deaththekid.skill.on_cooldown": "%sはクールダウン中です",
   "message.deaththekid.skill.not_enough_mana": "マナが足りません：%s",
-  "message.deaththekid.not_available": "まだ使えません"
+  "message.deaththekid.not_available": "まだ使えません",
+  "item.deaththekid.liz_pistol": "リズ",
+  "item.deaththekid.patty_pistol": "パティ",
+  "tooltip.deaththekid.shinigami_pact": "右クリックでリズ・パティと契約する",
+  "tooltip.deaththekid.liz_pistol": "右クリックで撃つ",
+  "tooltip.deaththekid.patty_pistol": "左クリックで撃つ",
+  "tooltip.deaththekid.pistol.dual": "同時押し：ダブルショット",
+  "message.deaththekid.pact.signed": "契約成立：リズとパティが仲間になった",
+  "message.deaththekid.pact.already": "リズとパティとはすでに契約しています",
+  "subtitles.deaththekid.weapon.patty.shot": "パティが撃つ",
+  "subtitles.deaththekid.weapon.liz.shot": "リズが撃つ",
+  "subtitles.deaththekid.weapon.dual_shot": "ダブルショット",
+  "subtitles.deaththekid.weapon.headshot_bell": "ヘッドショットの鐘",
+  "death.attack.deaththekid.soul_bullet": "%1$sは%2$sに撃たれた",
+  "death.attack.deaththekid.soul_bullet.item": "%1$sは%2$sの%3$sで撃たれた"
 }

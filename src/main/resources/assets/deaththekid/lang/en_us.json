@@ -29,5 +29,19 @@
   "message.deaththekid.skill.locked": "%s is locked",
   "message.deaththekid.skill.on_cooldown": "%s is on cooldown",
   "message.deaththekid.skill.not_enough_mana": "Not enough mana for %s",
-  "message.deaththekid.not_available": "Not available yet"
+  "message.deaththekid.not_available": "Not available yet",
+  "item.deaththekid.liz_pistol": "Liz",
+  "item.deaththekid.patty_pistol": "Patty",
+  "tooltip.deaththekid.shinigami_pact": "Right-click to sign the contract with Liz and Patty",
+  "tooltip.deaththekid.liz_pistol": "Right-click to shoot",
+  "tooltip.deaththekid.patty_pistol": "Left-click to shoot",
+  "tooltip.deaththekid.pistol.dual": "Both at once: dual shot",
+  "message.deaththekid.pact.signed": "Contract signed: Liz and Patty are with you",
+  "message.deaththekid.pact.already": "You already have a contract with Liz and Patty",
+  "subtitles.deaththekid.weapon.patty.shot": "Patty fires",
+  "subtitles.deaththekid.weapon.liz.shot": "Liz fires",
+  "subtitles.deaththekid.weapon.dual_shot": "Dual shot",
+  "subtitles.deaththekid.weapon.headshot_bell": "Headshot bell",
+  "death.attack.deaththekid.soul_bullet": "%1$s was shot by %2$s",
+  "death.attack.deaththekid.soul_bullet.item": "%1$s was shot by %2$s using %3$s"
 }

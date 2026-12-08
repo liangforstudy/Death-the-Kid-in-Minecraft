@@ -29,5 +29,19 @@
   "message.deaththekid.skill.locked": "%s está bloqueada",
   "message.deaththekid.skill.on_cooldown": "%s está en recarga",
   "message.deaththekid.skill.not_enough_mana": "No hay suficiente maná para %s",
-  "message.deaththekid.not_available": "Aún no disponible"
+  "message.deaththekid.not_available": "Aún no disponible",
+  "item.deaththekid.liz_pistol": "Liz",
+  "item.deaththekid.patty_pistol": "Patty",
+  "tooltip.deaththekid.shinigami_pact": "Clic derecho para firmar el contrato con Liz y Patty",
+  "tooltip.deaththekid.liz_pistol": "Clic derecho para disparar",
+  "tooltip.deaththekid.patty_pistol": "Clic izquierdo para disparar",
+  "tooltip.deaththekid.pistol.dual": "Ambos a la vez: disparo doble",
+  "message.deaththekid.pact.signed": "Contrato firmado: Liz y Patty están contigo",
+  "message.deaththekid.pact.already": "Ya tienes un contrato con Liz y Patty",
+  "subtitles.deaththekid.weapon.patty.shot": "Patty dispara",
+  "subtitles.deaththekid.weapon.liz.shot": "Liz dispara",
+  "subtitles.deaththekid.weapon.dual_shot": "Disparo doble",
+  "subtitles.deaththekid.weapon.headshot_bell": "Campana de disparo a la cabeza",
+  "death.attack.deaththekid.soul_bullet": "%1$s recibió un disparo de %2$s",
+  "death.attack.deaththekid.soul_bullet.item": "%1$s recibió un disparo de %2$s con %3$s"
 }
