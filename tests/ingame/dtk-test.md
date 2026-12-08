@@ -236,13 +236,14 @@ them in one `script/eval`.
 
 ### T19 Soul Burst
 1. `/dtk reset`, `/dtk contracted true`, `/dtk meister true`, stand on flat ground, then
-   `/kill @e[type=!player]`.
+   `/kill @e[type=!player]` and `/time set 18000` (night: zombies burn in daylight, which
+   would change their health before you read it).
 2. In one eval summon `zombie ~2 ~ ~ {NoAI:1b,Tags:["near"]}`, the same at `~-2 ~ ~` and
    `~ ~ ~2`, `zombie ~5 ~ ~ {NoAI:1b,Tags:["far"]}` and `cow ~ ~ ~-2 {NoAI:1b}`.
 3. Press `1`; screenshot the particles. Check health with
    `/execute as @e[type=!player] run data get entity @s Health`: the three near zombies `16.0f`,
    the far zombie `20.0f`, the cow `10.0f`. `/dtk show`: mana unchanged (cost 0).
-4. Knockback: `/kill @e[type=!player]`, `/time set 18000`, summon a zombie with AI at `~2 ~ ~`,
+4. Knockback: `/kill @e[type=!player]`, summon a zombie with AI at `~2 ~ ~`,
    press `1`: it is pushed away. `/time set 1000`, `/kill @e[type=!player]`, `/dtk reset`.
 
 ### T17 Languages
