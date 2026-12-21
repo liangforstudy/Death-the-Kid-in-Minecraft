@@ -28,6 +28,14 @@ public final class ForgeClientEvents {
     }
 
     @SubscribeEvent
+    public static void onClick(InputEvent.InteractionKeyMappingTriggered event) {
+        if ((event.isAttack() || event.isUseItem()) && ClientInput.shouldBlockClicks()) {
+            event.setSwingHand(false);
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
     public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         ClientInput.onLoggingOut();
     }

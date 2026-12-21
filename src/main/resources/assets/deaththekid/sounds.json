@@ -1,0 +1,46 @@
+{
+  "weapon.patty.shot": {
+    "subtitle": "subtitles.deaththekid.weapon.patty.shot",
+    "sounds": [
+      {
+        "name": "minecraft:entity.firework_rocket.blast",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "weapon.liz.shot": {
+    "subtitle": "subtitles.deaththekid.weapon.liz.shot",
+    "sounds": [
+      {
+        "name": "minecraft:entity.firework_rocket.large_blast",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "weapon.dual_shot": {
+    "subtitle": "subtitles.deaththekid.weapon.dual_shot",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.explode",
+        "type": "event",
+        "volume": 0.4,
+        "pitch": 1.6
+      }
+    ]
+  },
+  "weapon.headshot_bell": {
+    "subtitle": "subtitles.deaththekid.weapon.headshot_bell",
+    "sounds": [
+      {
+        "name": "minecraft:block.bell.use",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ]
+  }
+}

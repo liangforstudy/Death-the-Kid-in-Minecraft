@@ -10,6 +10,9 @@ import com.liangforstudy.deaththekid.network.KidSync;
 import com.liangforstudy.deaththekid.skill.CastResult;
 import com.liangforstudy.deaththekid.skill.Skill;
 import com.liangforstudy.deaththekid.skill.SkillCaster;
+import com.liangforstudy.deaththekid.weapon.ShinigamiPact;
+import com.liangforstudy.deaththekid.weapon.Shooter;
+import com.liangforstudy.deaththekid.weapon.Trigger;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -22,6 +25,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.Arrays;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
@@ -37,6 +41,7 @@ import java.util.stream.Collectors;
  * /dtk pistol &lt;liz|patty|both&gt; &lt;0-100&gt;
  * /dtk meister &lt;true|false&gt;  /dtk contracted &lt;true|false&gt;
  * /dtk cast &lt;1-5&gt;           /dtk cooldown &lt;skill&gt; &lt;ticks&gt;   /dtk cooldowns reset
+ * /dtk pact give            /dtk fire &lt;left|right|both&gt;
  * /dtk config                 (server config values that differ from the default)
  * /dtk reset
  * </pre>
@@ -67,6 +72,11 @@ public final class DtkCommand {
             cooldown.then(Commands.literal(skill.id())
                     .then(Commands.argument("ticks", IntegerArgumentType.integer(0, KidBalance.SKILL_COOLDOWN_LIMIT))
                             .executes(ctx -> edit(ctx, d -> d.setCooldown(skill, IntegerArgumentType.getInteger(ctx, "ticks"))))));
+        }
+
+        LiteralArgumentBuilder<CommandSourceStack> fire = Commands.literal("fire");
+        for (Trigger trigger : Trigger.values()) {
+            fire.then(Commands.literal(trigger.name().toLowerCase(Locale.ROOT)).executes(ctx -> fire(ctx, trigger)));
         }
 
         dispatcher.register(Commands.literal("dtk")
@@ -106,6 +116,11 @@ public final class DtkCommand {
                         .then(Commands.argument("slot", IntegerArgumentType.integer(1, Skill.values().length))
                                 .executes(DtkCommand::cast)))
                 .then(cooldown)
+                .then(fire)
+                .then(Commands.literal("pact").then(Commands.literal("give").executes(ctx -> {
+                    ServerPlayer player = ctx.getSource().getPlayerOrException();
+                    return edit(ctx, d -> ShinigamiPact.give(player, d));
+                })))
                 .then(Commands.literal("cooldowns")
                         .then(Commands.literal("reset").executes(ctx -> edit(ctx, KidData::resetCooldowns))))
                 .then(Commands.literal("reset").executes(ctx -> edit(ctx, d -> d.load(new KidData().save())))));
@@ -150,6 +165,14 @@ public final class DtkCommand {
         return result == CastResult.SUCCESS ? 1 : 0;
     }
 
+    /** Same server path as a click. Prints {@code refused}, {@code miss} or what was hit. */
+    private static int fire(CommandContext<CommandSourceStack> ctx, Trigger trigger) throws CommandSyntaxException {
+        Optional<Shooter.Hit> hit = Shooter.pull(ctx.getSource().getPlayerOrException(), trigger);
+        String result = hit.map(Shooter.Hit::toString).orElse("refused");
+        ctx.getSource().sendSuccess(() -> Component.literal("Fire " + trigger.name().toLowerCase(Locale.ROOT) + ": " + result), false);
+        return hit.isPresent() ? 1 : 0;
+    }
+
     private static int show(CommandSourceStack source) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
         Optional<KidData> maybe = Platform.kidData(player);
@@ -163,10 +186,11 @@ public final class DtkCommand {
                 .collect(Collectors.joining(" | ", "Cooldowns ", ""));
         String text = String.format(
                 "Mana %.0f/%d | Souls %d | Sanzu %d/%d | Rank %s (combo %d) | Symmetry %.0f\n"
-                        + "Liz %.0f%% | Patty %.0f%% | Meister %s | Contracted %s\n%s",
+                        + "Liz %.0f%% | Patty %.0f%% | Meister %s | Contracted %s\n%s\nForm %s | Pact given %s",
                 d.getMana(), d.getMaxMana(), d.getSoulsAbsorbed(), d.getSanzuLines(), KidBalance.MAX_SANZU_LINES,
                 d.getRank(), d.getCombo(), d.getSymmetry(),
-                d.getLizHealth(), d.getPattyHealth(), d.isMeisterMode() ? "on" : "off", d.isContracted() ? "yes" : "no", cooldowns);
+                d.getLizHealth(), d.getPattyHealth(), d.isMeisterMode() ? "on" : "off", d.isContracted() ? "yes" : "no", cooldowns,
+                d.getForm().id(), d.isPactGiven() ? "yes" : "no");
         source.sendSuccess(() -> Component.literal(text), false);
         return 1;
     }

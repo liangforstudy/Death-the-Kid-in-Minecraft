@@ -13,6 +13,11 @@ rolled contract). Replace them by overwriting the PNG files below; nothing else 
 | Corrupted Kishin Soul | `corrupted_kishin_soul.png` | purple orb |
 | Elite Kishin Soul | `elite_kishin_soul.png` | cyan orb, gold ring |
 | Boss Kishin Soul | `boss_kishin_soul.png` | black-red orb, gold ring |
+| Liz | `liz_pistol.png` | silver pistol, red grip |
+| Patty | `patty_pistol.png` | silver pistol, blue grip, facing the same way as Liz |
+
+Draw both pistols facing the same way. Patty is held in the left hand, and the game mirrors
+left-hand items by itself; a texture drawn mirrored ends up pointing backwards.
 
 The model files in `src/main/resources/assets/deaththekid/models/item/<item>.json` already point
 at these (`"layer0": "deaththekid:item/<item>"`). Item names, rarity colours, the enchantment

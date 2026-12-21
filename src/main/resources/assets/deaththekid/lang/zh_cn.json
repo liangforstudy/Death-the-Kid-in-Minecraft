@@ -29,5 +29,19 @@
   "message.deaththekid.skill.locked": "%s尚未解锁",
   "message.deaththekid.skill.on_cooldown": "%s正在冷却",
   "message.deaththekid.skill.not_enough_mana": "魔力不足：%s",
-  "message.deaththekid.not_available": "尚未开放"
+  "message.deaththekid.not_available": "尚未开放",
+  "item.deaththekid.liz_pistol": "莉兹",
+  "item.deaththekid.patty_pistol": "帕蒂",
+  "tooltip.deaththekid.shinigami_pact": "右键与莉兹和帕蒂签订契约",
+  "tooltip.deaththekid.liz_pistol": "右键射击",
+  "tooltip.deaththekid.patty_pistol": "左键射击",
+  "tooltip.deaththekid.pistol.dual": "同时按下：双枪齐射",
+  "message.deaththekid.pact.signed": "契约成立：莉兹和帕蒂与你同行",
+  "message.deaththekid.pact.already": "你已经与莉兹和帕蒂签订契约",
+  "subtitles.deaththekid.weapon.patty.shot": "帕蒂开火",
+  "subtitles.deaththekid.weapon.liz.shot": "莉兹开火",
+  "subtitles.deaththekid.weapon.dual_shot": "双枪齐射",
+  "subtitles.deaththekid.weapon.headshot_bell": "爆头钟声",
+  "death.attack.deaththekid.soul_bullet": "%1$s被%2$s射杀",
+  "death.attack.deaththekid.soul_bullet.item": "%1$s被%2$s用%3$s射杀"
 }

@@ -2,6 +2,7 @@ package com.liangforstudy.deaththekid.data;
 
 import com.liangforstudy.deaththekid.config.ServerConfig;
 import com.liangforstudy.deaththekid.skill.Skill;
+import com.liangforstudy.deaththekid.weapon.GunState;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 
@@ -18,6 +19,8 @@ public class KidData {
     // Progression
     private int sanzuLines;
     private boolean contracted;
+    private boolean pactGiven;
+    private WeaponForm form = WeaponForm.NONE;
 
     // Combat state
     private boolean meisterMode;
@@ -40,6 +43,9 @@ public class KidData {
     private final int[] cooldowns = new int[Skill.values().length];
     /** Server tick of the last accepted cast packet. Not saved. */
     private int lastCastTick = -1;
+
+    /** Fire timing. Not saved. */
+    private final GunState gun = new GunState();
 
     private boolean dirty = true;
     private boolean cooldownsDirty;
@@ -127,9 +133,31 @@ public class KidData {
     public void setContracted(boolean value) {
         if (value != contracted) {
             contracted = value;
+            if (!value) form = WeaponForm.NONE; // no contract, no Liz and Patty
             markDirty();
         }
     }
+
+    /** Whether the player has been given their first Shinigami Pact. */
+    public boolean isPactGiven() { return pactGiven; }
+
+    public void setPactGiven(boolean value) {
+        if (value != pactGiven) {
+            pactGiven = value;
+            markDirty();
+        }
+    }
+
+    public WeaponForm getForm() { return form; }
+
+    public void setForm(WeaponForm value) {
+        if (value != form) {
+            form = value;
+            markDirty();
+        }
+    }
+
+    public GunState gun() { return gun; }
 
     // ---- Combat ----
 
@@ -317,6 +345,8 @@ public class KidData {
         tag.putInt("SoulsAbsorbed", soulsAbsorbed);
         tag.putInt("SanzuLines", sanzuLines);
         tag.putBoolean("Contracted", contracted);
+        tag.putBoolean("PactGiven", pactGiven);
+        tag.putString("Form", form.id());
         tag.putBoolean("MeisterMode", meisterMode);
         tag.putInt("Rank", rank.ordinal());
         tag.putInt("Combo", combo);
@@ -341,6 +371,8 @@ public class KidData {
         soulsAbsorbed = tag.getInt("SoulsAbsorbed");
         sanzuLines = Mth.clamp(tag.getInt("SanzuLines"), 0, KidBalance.MAX_SANZU_LINES);
         contracted = tag.getBoolean("Contracted");
+        pactGiven = tag.getBoolean("PactGiven");
+        form = contracted ? WeaponForm.byId(tag.getString("Form")) : WeaponForm.NONE;
         meisterMode = tag.getBoolean("MeisterMode");
         rank = StyleRank.byOrdinal(tag.getInt("Rank"));
         combo = tag.getInt("Combo");
