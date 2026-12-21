@@ -19,6 +19,11 @@ needs a real client: menus, keys, camera, screen text.
   BLOCKED (with the reason) if you could not run it at all.
 - Expected numbers come from the code (`KidBalance`, `SoulTier`, `KidData`). Report the actual
   value whenever it differs, even if it looks harmless.
+- **Write the report as you go.** Before T01, create the run folder and `report.md` (see
+  Report) with the header and an empty Results table. After each test, append its row
+  (and any failure details) to `report.md` right away, before starting the next test. A run
+  that stops early (usage limit, crash) must still leave every finished result on disk. At
+  the end, fill in the Summary.
 - Take a screenshot (`gui/screenshot` with a `path`) as evidence for every visual check, saved
   under the run folder (see Report). Name them after the test, e.g. `T02-tab.png`.
 
@@ -153,7 +158,9 @@ subtitle of the vanilla sound the mod plays, not a bug.)
    same values as before.
 2. `/execute in minecraft:overworld run tp @s 0 200 0`, then
    `/spreadplayers 0 0 0 1 false @s` (lands on the surface; `spreadplayers` alone never changes
-   dimension). Check `/data get entity @s Dimension` → `minecraft:overworld`, then
+   dimension). It can land on an ocean, so in the same script right after it run
+   `/fill ~-4 ~ ~-4 ~4 ~3 ~4 minecraft:air` and `/fill ~-4 ~-1 ~-4 ~4 ~-1 ~4 minecraft:stone`:
+   a dry 9x9 stone floor for the later tests. Check `/data get entity @s Dimension` → `minecraft:overworld`, then
    `/dtk show` → same again.
 3. `/dtk reset`.
 
@@ -304,8 +311,9 @@ Search `run/1.20.1-forge/logs/latest.log` for errors and exceptions mentioning `
 crash report in `run/1.20.1-forge/crash-reports/` newer than the test start. Copy the first lines of each.
 
 ## Report
-Create a run folder `tests/ingame/reports/<YYYY-MM-DD_HHMM>/` and write `report.md` there,
-with the screenshots next to it:
+At the start, create a run folder `tests/ingame/reports/<YYYY-MM-DD_HHMM>_<model>/` and
+`report.md` in it, and fill it in test by test (see Rules). Screenshots go in the same folder,
+never in `reports/tmp/`. If the run is cut short, the Summary says which test it stopped at.
 
 ```markdown
 # DTK in-game test — <date time>
